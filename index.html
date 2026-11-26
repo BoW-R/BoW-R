@@ -491,6 +491,7 @@
 
     .ecg-image-wrapper-total .project-image-total {
       max-height: 300px;
+      border-radius: 6px;
       max-width: 100%;
     }
 
@@ -559,6 +560,132 @@
       max-height: 290px;
       max-width: 100%;
     }
+    /* 实习履历页，沿用项目页的 A4 容器和配色 */
+    .internship-total {
+      margin-bottom: 8px;
+      padding: 10px;
+      background: #fbfdff;
+      border: 1px solid #eef6ff;
+      border-radius: 6px;
+      break-inside: avoid;
+    }
+
+    .internship-total h3 {
+      margin: 0 0 5px;
+      font-size: 16px;
+      color: var(--blue-dark);
+    }
+
+    .internship-total .role-total {
+      font-size: 11.5px;
+      margin-bottom: 8px;
+      color: var(--gray);
+    }
+
+    .internship-total p {
+      margin: 6px 0;
+      line-height: 1.55;
+      font-size: 12px;
+    }
+
+    .internship-total ul {
+      margin: 6px 0 0 14px;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .internship-total li {
+      margin-bottom: 7px;
+    }
+
+    .internship-total .tech-list-total,
+    .internship-total .row-total {
+      margin-top: 8px;
+    }
+
+    .internship-image-wrapper-total {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .internship-image-total {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: contain;
+      border: 1px solid #eef2ff;
+      border-radius: 6px;
+      box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .internship-image-total:hover {
+      transform: scale(1.02);
+    }
+
+    .internship-image-wrapper-total .image-caption-total {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 10.5px;
+    }
+
+    .internship-note-total {
+      color: var(--gray);
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+
+    /* 实习履历：左文右图 flex 布局 */
+    .internship-with-image-total {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .internship-with-image-total .internship-content-total {
+      flex: 1;
+    }
+
+    .internship-with-image-total .internship-image-wrapper-total {
+      flex-shrink: 0;
+      width: 320px;
+      margin-top: 10px;
+    }
+
+    .internship-with-image-total .internship-image-total {
+      max-width: 100%;
+      max-height: 300px;
+    }
+
+    /* 实习履历：双图并排等高 */
+    .image-row-total {
+      display: flex;
+      gap: 10px;
+      margin-top: 0;
+      align-items: stretch;
+    }
+
+    .internship-total .internship-content-total ul li:last-child {
+      margin-bottom: 0;
+    }
+
+    .image-row-total .internship-image-wrapper-total {
+      flex: 1;
+      width: auto;
+    }
+
+    .image-row-total .internship-image-total {
+      height: 190px;
+      width: auto;
+      max-width: 100%;
+      max-height: 190px;
+    }
+
 
     /* 响应式 */
     @media (max-width: 900px) {
@@ -596,10 +723,11 @@
     <button class="nav-btn" id="btn-prev" onclick="changePage(-1)">◀ 上一页</button>
     <div class="page-indicator">
       <div class="page-dot active" onclick="goToPage(0)" title="简历"></div>
-      <div class="page-dot" onclick="goToPage(1)" title="项目履历1"></div>
-      <div class="page-dot" onclick="goToPage(2)" title="项目履历2"></div>
-      <div class="page-dot" onclick="goToPage(3)" title="项目履历3"></div>
-      <span id="page-text">1/4</span>
+      <div class="page-dot" onclick="goToPage(1)" title="实习履历"></div>
+      <div class="page-dot" onclick="goToPage(2)" title="项目履历1"></div>
+      <div class="page-dot" onclick="goToPage(3)" title="项目履历2"></div>
+      <div class="page-dot" onclick="goToPage(4)" title="项目履历3"></div>
+      <span id="page-text">1/5</span>
     </div>
     <button class="nav-btn" id="btn-next" onclick="changePage(1)">下一页 ▶</button>
   </div>
@@ -622,10 +750,9 @@
           <div class="item">📱 15371099713</div>
           <div class="item">📩 BoW_2004@163.com</div>
           <div class="item">📍 江苏 · 苏州</div>
-          <div class="item">🎓 苏州大学 · 轨道交通学院</div>
 
           <h3>涉猎领域</h3>
-          <div class="item">轨道检测 / 机器视觉 / 医疗影像 / 声发射 / 无线通信 / 智能体 / 智能机械</div>
+          <div class="item">机器视觉 / 信号处理 / 医疗影像 / 声发射 / 具身智能 / VLA</div>
 
           <h3>语言能力</h3>
           <div class="item">中文（母语）</div>
@@ -638,16 +765,20 @@
 
           <h3>技能栈</h3>
           <div class="badge">DeepLearning</div>
-          <div class="badge">信号处理</div>
-          <div class="badge">C/C++</div>
+          <div class="badge">C/Cpp</div>
           <div class="badge">Python</div>
           <div class="badge">MATLAB</div>
           <div class="badge">JS</div>
           <div class="badge">嵌入式</div>
           <div class="badge">PyTorch</div>
-          <div class="badge">YOLO</div>
-          <div class="badge">轨道检测</div>
-          <div class="badge">......</div>
+          <div class="badge">Linux</div>
+          <div class="badge">CAD</div>
+          <div class="badge">SolidWorks</div>
+          <div class="badge">LaTeX</div>
+          <div class="badge">Git</div>
+          <div class="badge">Office</div>
+          <div class="badge">PS</div>
+          <div class="badge">AE</div>
 
           <h3>荣誉</h3>
           <div class="item">
@@ -668,6 +799,16 @@
               • 学习优秀二等奖<br>
               • 创新创业特等奖<br>
               • 社会工作专项奖<br>
+              • 综合奖
+            </div>
+          </div>
+          <div class="item" style="margin-top: 16px;">
+            2025-2026学年苏州大学
+            <div style="margin-left: 16px; margin-top: 8px; font-size: 13px; opacity: 0.9;">
+              • 三好学生<br>
+              • 学习优秀一等奖<br>
+              • 创新创业一等奖<br>
+              • 文体活动专项奖<br>
               • 综合奖
             </div>
           </div>
@@ -696,13 +837,12 @@
             <strong>中共党员</strong>，苏州大学23级本科生，拥有扎实的工程基础与科研能力。
             曾参与<strong>国际化拔尖创新人才培养项目</strong>（人工智能：大模型推理、多智能体协作与智能决策算法；芝加哥大学徐海峰教授）系统学习深度学习等知识。
             并通过深度学习、机器学习等方法，完成过医疗影像、无线通信 、声发射等领域的相关工作，具备丰富的实践经验。
-            <strong>曾多次带领团队获得国家级、省级竞赛奖项，主持或参与多项科研项目并有多篇 EI 论文录用。</strong>
+            <strong>曾多次带领团队获得国家级、省级竞赛奖项，主持或参与多项科研项目并有多篇论文录用。</strong>
           </p>
 
           <h2>教育背景</h2>
-          <p><strong>苏州大学 · 轨道交通学院（211，软科排名46）</strong></p>
-          <p class="meta-resume-total">轨道交通信号与控制专业(<strong>自动化、通信信号、轨道交通交叉学科</strong>) · 2023级本科生</p>
-          <p class="meta-resume-total">绩点排名6/61(10%) · 综合排名3/61(5%)</p></p>
+          <p><strong>苏州大学 · 轨道交通学院 · 轨道交通信号与控制专业(自动化、交通交叉)</strong> · <span class="meta-resume-total">2027届 · 绩点排名7/61 · 综合排名5/61(8%)</p>
+          <p><strong>华中科技大学 · 电子信息与通信学院 · 信息与通信工程(具身VLA方向)</strong> · <span class="meta-resume-total">2027年入学</p>
 
           <h2>科研与项目经验</h2>
           <ul>
@@ -733,14 +873,14 @@
               </ul>
             </li>
             <li>
-              <strong>期刊论文（在投）</strong>
+              <strong>期刊论文（已投稿）</strong>
               <ul style="margin-top: 4px; padding-left: 18px;">
                 <li>
-                  <strong>European Heart Journal (医学TOP、IF=35.7)</strong><br>
+                  <strong>Journal of Biomedical and Health Informatics（JBHI，SCI Q1期刊）</strong><br>
                   <span class="meta-resume-total">
-                    论文题目：<em>Multi-View Cross-Contrastive Learning on ECG images for Origin Localization of Premature Ventricular Contraction</em><br>
-                    研究要点：基于先验对比学习的室性早搏起源定位诊断算法，通过构建LIFM掩码和可学习掩码，缓解了医疗样本稀缺问题。<br>
-                    关键词：医疗影像、室性早搏起源定位、先验对比学习、LIFM掩码、可学习掩码、多视图增强<br>
+                    论文题目：<em>Multi-Mask-View Cross-Contrastive Learning on ECG images for PVC Origin Localization</em><br>
+                    研究要点：提出多视图跨对比学习（MVCCL）框架，结合诊断信息感知掩码（DIAM）与自适应软掩码（ASM），联合优化对比学习和监督分类，完成六类室性早搏起源定位并进行多中心外部验证。<br>
+                    关键词：室性早搏起源定位、ECG图像、多视图跨对比学习、DIAM、ASM<br>
                     角色：<strong>共同第一作者</strong>、项目负责人
                   </span>
                 </li>
@@ -769,14 +909,25 @@
               <ul>
                 <li class="meta-resume-total">苏州大学轨道交通学院课外学术科研基金（主持）</li>
                 <li class="meta-resume-total"><strong>软件著作权：</strong>基于对比学习的心律失常起源定位系统</li>
-                <li class="meta-resume-total"><strong>发明专利（受理中）：</strong>一种声发射疲劳诊断与裂纹长度预测方法、装置及介质</li>
+                <li class="meta-resume-total"><strong>国家发明专利：</strong>一种声发射疲劳诊断与裂纹长度预测方法、装置及介质</li>
               </ul>
             </li>
           </ul>
 
-          <h2>竞赛与奖励</h2>
+          <h2>实习经历</h2>
           <ul>
-              <li><strong>2025年（第18届）中国大学生计算机设计大赛</strong> — 国家级二等奖</li>
+            <li>
+              <strong>睿创微纳技术股份有限公司 · 苏州智能体开发部</strong><br>
+              <span class="meta-resume-total">
+                职位：AI应用开发实习生<br>
+                在睿创微纳苏州智能体开发部参与"响响智能体"的产品工程落地，负责前端交互实现、后端业务接口开发及跨端联调迭代。
+              </span>
+            </li>
+          </ul>
+
+          <h2>竞赛奖项</h2>
+          <ul>
+              <li><strong>2025/2026年（第18/19届）中国大学生计算机设计大赛</strong> — 国家级二等奖</li>
               <li><strong>2025年（第二十届）海峡两岸暨港澳地区大学生计算机创新作品赛全国总决赛</strong> — 国家级二等奖</li>
               <li><strong>第二十七届中国机器人及人工智能大赛（全国总决赛）</strong> — 国家级三等奖</li>
               <li><strong>“新大陆杯”2025 江苏省大学生计算机设计大赛</strong> — 省级特等奖</li>
@@ -786,21 +937,114 @@
               <li><strong>2025 年中国大学生工程实践与创新能力大赛</strong> — 省级二等奖</li>
               <li><strong>江苏省高等数学竞赛</strong>（本科一级 A 组） — 省级二等奖</li>
               <li><strong>第十六届蓝桥杯 Python</strong> （大学 A 组）— 省级三等奖</li>
-              <li><strong>苏州大学 2024 创新创业创意大赛</strong> — 校级一等奖</li>
-              <li><strong>苏州大学大学生创新大赛 2025</strong> — 校级一等奖</li>
-              <li><strong>苏州大学第九届工程训练综合能力竞赛</strong> — 校级二等奖</li>
           </ul>
         </main>
       </div>
     </div>
 
-    <!-- 第2页：项目履历1.html -->
+    <!-- 第2页：实习履历.html -->
     <div class="page" id="page-1">
       <div class="wrapper-project">
         <main class="content-project-total">
           <header class="header-project-total">
+            <h1>任柏伍 — 实习履历</h1>
+            <div class="contact-project-total">
+              <div class="meta-project-total">📱 15371099713</div>
+              <div class="meta-project-total">📩 BoW_2004@163.com</div>
+              <div class="meta-project-total">📍 江苏 · 苏州</div>
+            </div>
+          </header>
+
+          <h2 class="section-total">实习概览</h2>
+          <p class="internship-note-total">在睿创微纳技术股份有限公司苏州智能体开发部，参与响响智能体的前后端开发工作，围绕智能体产品功能完成工程实现与迭代。</p>
+
+          <h2 class="section-total">实习经历</h2>
+          <div class="internship-total">
+            <h3>睿创微纳技术股份有限公司 · 苏州智能体开发部</h3>
+            <div class="role-total">时间：2026.09 — 2026.11 · 岗位：AI应用开发实习生</div>
+
+            <div class="internship-with-image-total">
+              <div class="internship-content-total">
+                <p>参与响响智能体相关功能的前端与后端开发，协同完成从功能实现到接口联调的开发工作，围绕智能体产品功能完成工程实现与迭代。</p>
+
+                <p><strong>工作内容：</strong></p>
+                <ul>
+                  <li><strong>前端开发：</strong>围绕响响智能体的业务需求，参与交互页面与功能模块实现，关注产品使用流程和交互体验。</li>
+                  <li><strong>后端开发：</strong>参与智能体相关服务端业务逻辑、接口能力与数据处理功能的开发，支持产品功能落地。</li>
+                  <li><strong>协同交付：</strong>配合前后端进行接口联调、问题定位与功能迭代，持续完善响响智能体的使用体验与运行稳定性。</li>
+                </ul>
+
+                <div class="tech-list-total">
+                  <div class="tech-total"><strong>工作方向：</strong></div>
+                  <div class="tech-total">智能体应用开发</div>
+                  <div class="tech-total">前端开发</div>
+                  <div class="tech-total">后端开发</div>
+                  <div class="tech-total">接口联调</div>
+                </div>
+              </div>
+
+              <div class="internship-image-wrapper-total">
+                <img src="agent.png" alt="响响智能体项目界面" class="internship-image-total">
+                <div class="image-caption-total">响响智能体项目界面</div>
+              </div>
+            </div>
+
+            <div class="metrics-total">实习收获：通过参与响响智能体的前后端开发，进一步熟悉了智能体应用从需求理解、功能开发、接口协同到问题排查的工程化流程，提升了跨前后端协作与产品落地能力。</div>
+          </div>
+
+          <h2 class="section-total">开发经历</h2>
+          <div class="internship-total">
+            <h3>室性早搏起源定位辅助诊断系统</h3>
+            <div class="role-total">时间：2025.02 — 2025.07 · 角色：算法设计 / 全栈开发</div>
+
+            <div class="internship-with-image-total">
+              <div class="internship-content-total">
+                <p>面向导管消融术前定位需求，设计并实现 ECG 心律失常分析与室性早搏起源定位管理系统，从心律与心搏两个层面分析患者心电信息，并将预测结果在 3D 心脏模型上进行起源定位可视化。</p>
+
+                <p><strong>工作内容：</strong></p>
+                <ul>
+                  <li><strong>界面开发：</strong>基于 PyQt 构建系统主界面，集成心电波形显示、3D 心脏模型渲染与起源定位结果可视化模块。</li>
+                  <li><strong>算法集成：</strong>接入多视图跨对比学习（MVCCL）模型，完成六类室性早搏起源的预测与定位展示。</li>
+                  <li><strong>硬件协同：</strong>开发基于单片机与体表电极传感器的心电采集与滤波模块，实时获取心电波形并接入系统，构建软硬协同、AI 辅助的诊断方案。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="image-row-total">
+              <div class="internship-image-wrapper-total">
+                <img src="ECGApp_1.png" alt="AI辅助诊断系统" class="internship-image-total">
+                <div class="image-caption-total">AI辅助诊断系统 — 大模型诊断 / 3D 心脏模型 / 起源定位</div>
+              </div>
+
+              <div class="internship-image-wrapper-total">
+                <img src="ECGApp_2.gif" alt="ECG定位诊断及信息管理系统" class="internship-image-total">
+                <div class="image-caption-total">ECG定位诊断及信息管理系统 — 信息管理库 / 心律分析</div>
+              </div>
+            </div>
+
+            <div class="tech-list-total">
+              <div class="tech-total"><strong>技术栈：</strong></div>
+              <div class="tech-total">Python</div>
+              <div class="tech-total">PyQt</div>
+              <div class="tech-total">MySQL</div>
+              <div class="tech-total">3D 心脏建模</div>
+              <div class="tech-total">单片机</div>
+              <div class="tech-total">心电信号滤波</div>
+              <div class="tech-total">MVCCL</div>
+            </div>
+
+            <div class="metrics-total">指标：独立完成了从算法模型到桌面系统、硬件采集的全链路产品化落地，熟悉了 PyQt 桌面开发、3D 可视化、MySQL 信息管理与软硬协同的医疗 AI 系统构建流程。</div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- 第3页：项目履历1.html -->
+    <div class="page" id="page-2">
+      <div class="wrapper-project">
+        <main class="content-project-total">
+          <header class="header-project-total">
             <h1>任柏伍 — 项目履历</h1>
-            <div class="meta-project-total">轨道交通信号与控制 | 苏州大学 · 2023级本科生</div>
             <div class="contact-project-total">
               <div class="meta-project-total">📱 15371099713</div>
               <div class="meta-project-total">📩 BoW_2004@163.com</div>
@@ -816,21 +1060,22 @@
           <div class="project-total">
             <div class="project-with-image-total">
               <div class="project-content-total">
-                <h3>基于先验引导对比学习的室性早搏起源定位诊断研究（主持）</h3>
-                <div class="role-total">时间：2025.02 — 至今 · 角色：算法设计 / 第一开发者</div>
+                <h3>基于多视图跨对比学习的室性早搏起源定位诊断研究（主持）</h3>
+                <div class="role-total">时间：2025.02 — 2026.10 · 角色：算法设计 / 共同第一作者</div>
 
-                <p>基于真实临床12导联ECG心电图数据，采用<strong>先验引导的对比学习、LIFM掩码 、可学习掩码</strong>等方法，实现<strong>先验与局部信息</strong>的结合，共同挖掘心脏不同起源区的表征，从而实现对六类近似室性早搏进行起源定位分析研究，具备拓展至其余心电检测任务的潜力。</p>
+                <p>面向导管消融术前定位，针对PVC标注样本稀缺、相邻起源波形相似及跨医院差异，构建<strong>多掩码视图跨对比学习（MVCCL）</strong>框架。以12导联ECG图像中的窦性心搏与PVC片段为输入，联合训练对比表征和监督分类，实现六类起源定位，并通过三家医院的外部数据验证泛化能力。</p>
 
                 <p><strong>我的职责与贡献：</strong></p>
                 <ul>
-                  <li>模型架构创新：创新性提出<strong>结合SimCLR与MoCo的对比学习架构</strong>，既保留了SimCLR对批次内样本的强对比学习能力，又利用了MoCo对于整体样本的全局把握，从而有效解决了医疗样本稀缺的小样本问题。</li>
-                  <li>多视图增强：创新性采用多视图数据增强方式，对view1、2采用<strong>医学先验引导的LIFM掩码</strong>，对view3采用<strong>可学习掩码（CNN mask）</strong>，互相补足波形信息，加强对比学习对于遗失信息的关注度。</li>
-                  <li>困难负样本的挖掘：改进MoCo方法中的<strong>负样本队列</strong>，为每个特征向量增加伪标签与预测置信度，借助双分支结构中的分类头生成<strong>伪标签</strong>，提取高置信度负样本入队，再借助embedding空间计算样本相似度，找到当前已去伪队列中的<strong>困难负样本</strong>。</li>
+                  <li>多视图增强：设计<strong>诊断信息感知掩码（DIAM）</strong>，结合梯度和局部统计保留诊断区域、抑制高频噪声；以<strong>自适应软掩码（ASM）</strong>学习像素级权重，滤除背景干扰并保留弱导联波形，形成互补视图。</li>
+                  <li>特征提取与联合训练：基于ResNet构建多尺度提取器和非对称编码器，联合优化跨视图对比损失与起源分类损失；利用困难负样本队列及视图差异约束，提高相近起源的区分能力并减少对噪声的依赖。</li>
+                  <li>可视化分析：通过Grad-CAM和t-SNE可视化特征空间，验证模型对诊断区域的关注及不同起源的分离性。</li>
+                  <li>多中心验证：以苏大附一院873名患者的术前ECG构建内部数据集（DS1），按术中有效消融靶点标注；另取三家医院176名患者的数据（DS2）仅作外部验证，检验跨中心定位表现。</li>
                 </ul>
               </div>
               <div class="ecg-image-wrapper-total">
                 <img src="ECG.png" alt="ECG项目架构图" class="project-image-total">
-                <div class="image-caption-total">室性早搏定位诊断模型架构</div>
+                <div class="image-caption-total">MVCCL室性早搏起源定位模型架构</div>
               </div>
             </div>
 
@@ -839,12 +1084,11 @@
               <div class="tech-total">Python</div>
               <div class="tech-total">PyTorch</div>
               <div class="tech-total">PyQt</div>
-              <div class="tech-total">SimCLR & MoCo</div>
-              <div class="tech-total">先验对比学习</div>
-              <div class="tech-total">自注意力机制</div>
-              <div class="tech-total">LoST掩码</div>
-              <div class="tech-total">ECG信号处理</div>
-              <div class="tech-total">UI设计</div>
+              <div class="tech-total">ResNet</div>
+              <div class="tech-total">跨对比学习</div>
+              <div class="tech-total">DIAM</div>
+              <div class="tech-total">ASM</div>
+              <div class="tech-total">ECG图像处理</div>
             </div>
 
             <div class="row-total">
@@ -852,9 +1096,10 @@
               <div class="pill-total">软件著作权已获登记</div>
               <div class="pill-total">2025年海峡两岸暨港澳地区大学生计算机创新作品赛国家级二等奖</div>
               <div class="pill-total">2025年中国大学生计算机设计大赛国家级二等奖、省级特等奖</div>
+              <div class="pill-total">JBHI，SCI Q1，已投稿</div>
             </div>
 
-            <div class="metrics-total">指标：在苏大附一院获得的私人数据集上取得97.82%的验证准确率、94.52%的测试准确率和94.61%的测试macro-F1分数。</div>
+            <div class="metrics-total">指标：内部测试集（DS1）准确率94.4%、F1-score 92.1%；多中心外部验证集（DS2）准确率88.6%、F1-score 76.5%。</div>
           </div>
 
           <div class="project-total">
@@ -903,8 +1148,8 @@
       </div>
     </div>
 
-    <!-- 第3页：项目履历2.html -->
-    <div class="page" id="page-2">
+    <!-- 第4页：项目履历2.html -->
+    <div class="page" id="page-3">
       <div class="wrapper-project">
         <main class="content-project-total">
           <h2 class="section-total">主要项目经历</h2>
@@ -1014,8 +1259,8 @@
       </div>
     </div>
 
-    <!-- 第4页：项目履历3.html -->
-    <div class="page" id="page-3">
+    <!-- 第5页：项目履历3.html -->
+    <div class="page" id="page-4">
       <div class="wrapper-project">
         <main class="content-project-total">
           <h2 class="section-total">其他项目经历（兴趣或个人使用项目）</h2>
@@ -1175,7 +1420,7 @@
 
   <script>
     let currentPage = 0;
-    const totalPages = 4;
+    const totalPages = 5;
 
     function updatePage() {
       for (let i = 0; i < totalPages; i++) {
