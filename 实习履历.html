@@ -211,6 +211,50 @@
       font-size: 12px;
     }
 
+    .internship-prose::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .internship-prose p {
+      margin: 5px 0;
+      font-size: 11.3px;
+      line-height: 1.47;
+    }
+
+    .internship-prose .internship-shot {
+      float: right;
+      width: 180px;
+      margin: 1px 0 4px 10px;
+      padding: 4px;
+      background: #fff;
+      border: 1px solid #e8effa;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .internship-prose .internship-shot a {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .internship-prose .internship-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .internship-prose .shot-caption {
+      margin-top: 3px;
+      color: var(--gray);
+      font-size: 9.5px;
+      line-height: 1.3;
+      text-align: center;
+    }
+
     ul {
       margin: 6px 0 0 14px;
       padding: 0;
@@ -278,10 +322,10 @@
     }
 
     .image-row .internship-image {
-      height: 190px;
+      height: 165px;
       width: auto;
       max-width: 100%;
-      max-height: 190px;
+      max-height: 165px;
     }
   </style>
 </head>
@@ -301,20 +345,26 @@
       </header>
 
       <h2 class="section">实习概览</h2>
-      <p class="note">在睿创微纳技术股份有限公司苏州智能体开发部参与响响智能体（Neo）平台研发，重点聚焦 build.check / test.run 执行链路的问题修复与依赖自装能力治理，并参与相关前后端功能迭代。</p>
+      <p class="note">在睿创微纳技术股份有限公司苏州智能体开发部参与“响响·数字员工平台”（内部代号 Neo）研发，负责 build.check / test.run 的依赖自装与执行链路修复，并参与相关前后端迭代。</p>
 
       <h2 class="section">实习经历</h2>
 
-      <div class="internship">
+      <div class="internship internship-prose">
         <h3>睿创微纳技术股份有限公司 · 苏州智能体开发部</h3>
         <div class="role">时间：2026.09 — 2026.11 · 岗位：AI应用开发实习生</div>
 
-        <ul>
-          <li><strong>依赖自装修复专项：</strong>聚焦 <strong>build.check / test.run</strong> 缺环境、缺依赖导致构建测试失败的问题，系统梳理 Node、Python 等项目的依赖准备链路，覆盖 npm/pnpm/yarn、requirements/venv、pytest 的触发条件、安装命令、跳过与冲突策略及失败边界。</li>
-          <li><strong>跨后端问题定位：</strong>对比 local-docker 与 Jenkins Linux/Windows 执行路径，定位依赖准备、工具链 PATH 注入与缓存挂载差异，梳理三份 Node 安装决策、pnpm/Corepack 启动不一致、两套 Python venv、Windows 不自动准备依赖等根因。</li>
-          <li><strong>统一抽象方案：</strong>设计 EnvironmentPreparationPlan 共享规划器，统一依赖探测、安装命令、缓存策略、错误码与回执，制定 P0 契约收敛、P1 后端补齐、P2 缓存治理三阶段修复路线及跨入口一致性回归测试。</li>
-          <li><strong>关联问题修复：</strong>结合 Trace 与交付记录排查 test.run 漏识别 go.mod 导致 Go bin 未注入 PATH、退出 127、受管测试私有工作区重复安装、交付回执与产物快照不一致等问题，并参与多仓推送范围、任务流转时间展示及重新规划约束等前后端修复。</li>
-        </ul>
+        <div class="internship-shot">
+          <a href="https://xiangxiang.raytrontek.com/" target="_blank" rel="noopener noreferrer">
+            <img src="xiangxiang-board.png" alt="响响·数字员工平台任务看板">
+          </a>
+          <div class="shot-caption">响响·数字员工平台任务看板</div>
+        </div>
+
+        <p><strong>项目简介：</strong>“响响·数字员工平台”（内部代号 Neo）是面向研发协作的 AI 数字员工平台。用户以自然语言提交任务后，平台将需求拆解为可追踪、可恢复、可回放的任务流，由开发、测试等数字员工协同完成需求澄清、方案设计、编码实现、构建测试与产物交付；前端采用 Vue 3 Web / Electron，后端为 Node.js + PostgreSQL。</p>
+
+        <p><strong>核心修复：</strong>我主要负责 <strong>build.check / test.run</strong> 的依赖自装与执行链路修复。针对新项目缺环境、缺依赖时构建测试失败的问题，梳理了 Node/Python 项目的依赖探测与安装逻辑，覆盖 npm/pnpm/yarn、requirements/venv 和 pytest；同时对比 local-docker 与 Jenkins Linux/Windows，定位工具链 PATH 注入、缓存挂载、多套 Node 安装决策、pnpm/Corepack 启动不一致及两套 Python venv 等问题。</p>
+
+        <p>在此基础上设计了 <strong>EnvironmentPreparationPlan</strong> 统一抽象，收敛依赖探测、安装命令、缓存策略、错误码与回执，并给出 P0/P1/P2 分阶段修复路线与跨入口回归测试；同时结合 Trace 排查 test.run 漏识别 go.mod、Go 工具未进入 PATH 导致退出 127，以及交付回执与产物快照不一致等链路问题，并参与多仓推送、任务流转时间、重新规划约束等前后端迭代。</p>
 
         <div class="tech-list">
           <div class="tech"><strong>重点方向：</strong></div>
@@ -328,7 +378,7 @@
           <div class="tech">缓存治理</div>
         </div>
 
-        <div class="metrics">实习收获：完成从 Trace/源码核验到统一抽象方案的闭环分析，沉淀依赖自装与缓存治理路线，提升跨后端问题定位、系统抽象与工程化交付能力。</div>
+        <div class="metrics">实习收获：形成了从源码/Trace 核验到统一抽象与回归测试设计的复杂执行链路问题定位能力。</div>
       </div>
 
       <h2 class="section">开发经历</h2>
