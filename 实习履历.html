@@ -301,7 +301,7 @@
       </header>
 
       <h2 class="section">实习概览</h2>
-      <p class="note">在睿创微纳技术股份有限公司苏州智能体开发部，参与响响智能体的前后端开发工作，围绕智能体产品功能完成工程实现与迭代。</p>
+      <p class="note">在睿创微纳技术股份有限公司苏州智能体开发部参与响响智能体（Neo）平台研发，重点聚焦 build.check / test.run 执行链路的问题修复与依赖自装能力治理，并参与相关前后端功能迭代。</p>
 
       <h2 class="section">实习经历</h2>
 
@@ -309,34 +309,26 @@
         <h3>睿创微纳技术股份有限公司 · 苏州智能体开发部</h3>
         <div class="role">时间：2026.09 — 2026.11 · 岗位：AI应用开发实习生</div>
 
-        <div class="internship-with-image">
-          <div class="internship-content">
-            <p>参与响响智能体相关功能的前端与后端开发，协同完成从功能实现到接口联调的开发工作，围绕智能体产品功能完成工程实现与迭代。</p>
+        <ul>
+          <li><strong>依赖自装修复专项：</strong>聚焦 <strong>build.check / test.run</strong> 缺环境、缺依赖导致构建测试失败的问题，系统梳理 Node、Python 等项目的依赖准备链路，覆盖 npm/pnpm/yarn、requirements/venv、pytest 的触发条件、安装命令、跳过与冲突策略及失败边界。</li>
+          <li><strong>跨后端问题定位：</strong>对比 local-docker 与 Jenkins Linux/Windows 执行路径，定位依赖准备、工具链 PATH 注入与缓存挂载差异，梳理三份 Node 安装决策、pnpm/Corepack 启动不一致、两套 Python venv、Windows 不自动准备依赖等根因。</li>
+          <li><strong>统一抽象方案：</strong>设计 EnvironmentPreparationPlan 共享规划器，统一依赖探测、安装命令、缓存策略、错误码与回执，制定 P0 契约收敛、P1 后端补齐、P2 缓存治理三阶段修复路线及跨入口一致性回归测试。</li>
+          <li><strong>关联问题修复：</strong>结合 Trace 与交付记录排查 test.run 漏识别 go.mod 导致 Go bin 未注入 PATH、退出 127、受管测试私有工作区重复安装、交付回执与产物快照不一致等问题，并参与多仓推送范围、任务流转时间展示及重新规划约束等前后端修复。</li>
+        </ul>
 
-            <p><strong>工作内容：</strong></p>
-            <ul>
-              <li><strong>前端开发：</strong>围绕响响智能体的业务需求，参与交互页面与功能模块实现，关注产品使用流程和交互体验。</li>
-              <li><strong>后端开发：</strong>参与智能体相关服务端业务逻辑、接口能力与数据处理功能的开发，支持产品功能落地。</li>
-              <li><strong>协同交付：</strong>配合前后端进行接口联调、问题定位与功能迭代，持续完善响响智能体的使用体验与运行稳定性。</li>
-            </ul>
-
-            <div class="tech-list">
-              <div class="tech"><strong>工作方向：</strong></div>
-              <div class="tech">智能体应用开发</div>
-              <div class="tech">前端开发</div>
-              <div class="tech">后端开发</div>
-              <div class="tech">接口联调</div>
-            </div>
-          </div>
-
-          <div class="internship-image-wrapper">
-            <img src="agent.png" alt="响响智能体项目界面" class="internship-image">
-            <div class="image-caption">响响智能体项目界面</div>
-          </div>
+        <div class="tech-list">
+          <div class="tech"><strong>重点方向：</strong></div>
+          <div class="tech">build.check</div>
+          <div class="tech">test.run</div>
+          <div class="tech">依赖自装</div>
+          <div class="tech">Docker</div>
+          <div class="tech">Jenkins</div>
+          <div class="tech">Node.js</div>
+          <div class="tech">Python</div>
+          <div class="tech">缓存治理</div>
         </div>
 
-        <div class="metrics">实习收获：通过参与响响智能体的前后端开发，进一步熟悉了智能体应用从需求理解、功能开发、接口协同到问题排查的工程化流程，提升了跨前后端协作与产品落地能力。</div>
-        
+        <div class="metrics">实习收获：完成从 Trace/源码核验到统一抽象方案的闭环分析，沉淀依赖自装与缓存治理路线，提升跨后端问题定位、系统抽象与工程化交付能力。</div>
       </div>
 
       <h2 class="section">开发经历</h2>
