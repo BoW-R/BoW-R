@@ -223,6 +223,21 @@
       line-height: 1.47;
     }
 
+    .internship-prose .work-list {
+      margin: 2px 0 0 14px;
+      padding: 0;
+      font-size: 11.2px;
+      line-height: 1.42;
+    }
+
+    .internship-prose .work-list li {
+      margin-bottom: 3px;
+    }
+
+    .internship-prose .work-list li:last-child {
+      margin-bottom: 0;
+    }
+
     .internship-prose .internship-shot {
       float: right;
       width: 230px;
@@ -348,7 +363,7 @@
       </header>
 
       <h2 class="section">实习概览</h2>
-      <p class="note">参与“响响·数字员工平台”（内部代号 Neo）研发，负责 build.check / test.run 依赖自装与执行链路治理，并参与任务看板、Git 交付、Trace 排查、运营工作台与交付回执等前后端修复。</p>
+      <p class="note">参与“响响·数字员工平台”（内部代号 Neo）研发，负责任务看板、Git 交付、Trace 排查、build.check / test.run 执行链路治理、运营工作台与交付一致性等多个模块的前后端修复。</p>
 
       <h2 class="section">实习经历</h2>
 
@@ -365,23 +380,18 @@
 
         <p><strong>项目简介：</strong>“响响·数字员工平台”（内部代号 Neo）是面向研发协作的 AI 数字员工平台。用户以自然语言提交任务后，平台将需求拆解为可追踪、可恢复、可回放的任务流，由开发、测试等数字员工协同完成需求澄清、方案设计、编码实现、构建测试与产物交付；前端采用 Vue 3 Web / Electron，后端为 Node.js + PostgreSQL。</p>
 
-        <p><strong>我的工作：</strong>参与项目描述单行省略与编辑查看优化，实现任务流转时间持久化、卡片展示及同列倒序；修复多仓推送勾选范围、推送目标遗漏和交付物异仓问题；分析源码交付下 build.check 未注入、test.run 漏识别 go.mod 及产物契约不一致等 Trace 矛盾；修复 YOLO 模式取消勾选仍自动推送，为项目成员候选补充部门展示与搜索。</p>
+        <p><strong>我的工作：</strong></p>
+        <ul class="work-list">
+          <li><strong>看板与项目体验：</strong>项目描述单行省略；任务流转时间展示并按最近活动倒序。</li>
+          <li><strong>多仓 Git 交付：</strong>修复推送范围、目标遗漏、交付物异仓及 YOLO 自动推送问题。</li>
+          <li><strong>Trace 与执行链路：</strong>分析 build.check 未注入、test.run 缺 Go 工具链等执行失败。</li>
+          <li><strong>依赖自装治理：</strong>梳理 Node/Python 依赖、工具链 PATH 与缓存，提出 EnvironmentPreparationPlan 方案。</li>
+          <li><strong>运营工作台：</strong>修复发布后动态资源缓存导致的页面切换报错。</li>
+          <li><strong>重新规划：</strong>统一空约束提示与校验，支持同一失败后按需重新规划。</li>
+          <li><strong>交付一致性：</strong>对齐交付回执与产物快照轮次，避免前后端状态不一致。</li>
+          <li><strong>协作与成员：</strong>成员候选显示所属部门并支持搜索，解决同名成员区分问题。</li>
+        </ul>
 
-        <p>围绕 <strong>build.check / test.run</strong> 梳理 Node/Python 依赖自装、工具链 PATH、缓存与跨后端差异，提出 EnvironmentPreparationPlan 统一抽象及分阶段修复方案；修复运营工作台动态资源缓存导致的切页报错；统一重新规划约束提示与后端校验；对齐交付回执与产物快照轮次。</p>
-
-        <div class="tech-list">
-          <div class="tech"><strong>重点方向：</strong></div>
-          <div class="tech">Vue 3 / React</div>
-          <div class="tech">Node.js</div>
-          <div class="tech">PostgreSQL</div>
-          <div class="tech">Git 交付</div>
-          <div class="tech">build.check</div>
-          <div class="tech">test.run</div>
-          <div class="tech">Trace</div>
-          <div class="tech">执行链路</div>
-        </div>
-
-        <div class="metrics">实习收获：在多模块前后端修复、Trace 归因和 build.check / test.run 执行链路治理中，提升了复杂系统的问题定位、方案设计与交付能力。</div>
       </div>
 
       <h2 class="section">开发经历</h2>
