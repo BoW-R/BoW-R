@@ -185,6 +185,18 @@
       transform: scale(1.02);
     }
 
+    .internship-metrics a {
+      color: var(--blue-dark);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(7, 75, 181, 0.28);
+      overflow-wrap: anywhere;
+    }
+
+    .internship-metrics a:hover {
+      border-bottom-color: var(--blue-dark);
+    }
+
     .image-caption {
       margin-top: 4px;
       margin-bottom: 8px;
@@ -330,48 +342,45 @@
       <h2 class="section">开发经历</h2>
 
       <div class="internship">
-        <h3>室性早搏起源定位辅助诊断系统</h3>
-        <div class="role">时间：2025.02 — 2025.07 · 角色：算法设计 / 全栈开发</div>
+        <h3>研途智策（YanTu AI）—— AI 保研规划与申请辅导平台</h3>
+        <div class="role">时间：2026.12 — 至今 · 角色：全栈开发</div>
 
-        <div class="internship-with-image">
-          <div class="internship-content">
-            <p>面向导管消融术前定位需求，设计并实现 ECG 心律失常分析与室性早搏起源定位管理系统，从心律与心搏两个层面分析患者心电信息，并将预测结果在 3D 心脏模型上进行起源定位可视化。</p>
+        <div class="internship-content">
+          <p>面向中国大陆本科生（尤其苏州大学本科生）的 AI 保研规划与申请辅导平台，覆盖背景评估、苏大推免政策咨询、院校定位、夏令营/预推免检索、导师匹配、套磁邮件草稿与长期规划，并配套知识库中心与独立运营控制台。</p>
 
-            <p><strong>工作内容：</strong></p>
-            <ul>
-              <li><strong>界面开发：</strong>基于 PyQt 构建系统主界面，集成心电波形显示、3D 心脏模型渲染与起源定位结果可视化模块。</li>
-              <li><strong>算法集成：</strong>接入多视图跨对比学习（MVCCL）模型，完成六类室性早搏起源的预测与定位展示。</li>
-              <li><strong>硬件协同：</strong>开发基于单片机与体表电极传感器的心电采集与滤波模块，实时获取心电波形并接入系统，构建软硬协同、AI 辅助的诊断方案。</li>
-            </ul>
-            
+          <p><strong>工作内容：</strong></p>
+          <ul>
+            <li><strong>全栈架构：</strong>基于 React 18 + TypeScript + Vite 构建学生端与运营控制台，后端采用 FastAPI + SQLAlchemy 2 + SQLite，实现 JWT 鉴权、接口校验、数据持久化及 Docker Compose + Nginx 部署。</li>
+            <li><strong>AI 与知识库：</strong>接入 OpenAI 兼容大模型，落地多轮对话、六维背景评估、苏大政策分析、院校定位、招生检索、导师匹配及中英文套磁草稿；统一管理政策、院校、导师、通知与评价，支持引用来源展示，并在无模型凭证时降级为本地知识分析。</li>
+            <li><strong>运营与质量：</strong>支持飞书、保研网数据源同步及知识/文件导入、精选链接、发布记录、运行配置、审计日志和学生账号管理；补充自动化测试、安全校验、使用指南与部署文档。</li>
+          </ul>
+
+          <div class="image-row">
+            <div class="internship-image-wrapper">
+              <img src="yantu-home.png" alt="研途智策学生端首页" class="internship-image">
+              <div class="image-caption">研途智策 — 学生端首页 / 六大快捷入口</div>
+            </div>
+
+            <div class="internship-image-wrapper">
+              <img src="yantu-knowledge.png" alt="研途智策知识库中心" class="internship-image">
+              <div class="image-caption">知识库中心 — 知识条目 / 院校与导师评价</div>
+            </div>
           </div>
-        </div>
 
-        <div class="image-row">
-          <div class="internship-image-wrapper">
-            <img src="ECGApp_1.png" alt="AI辅助诊断系统" class="internship-image">
-            <div class="image-caption">AI辅助诊断系统 — 大模型诊断 / 3D 心脏模型 / 起源定位</div>
+          <div class="tech-list">
+            <div class="tech"><strong>技术栈：</strong></div>
+            <div class="tech">React</div>
+            <div class="tech">TypeScript</div>
+            <div class="tech">Vite</div>
+            <div class="tech">FastAPI</div>
+            <div class="tech">SQLAlchemy</div>
+            <div class="tech">SQLite</div>
+            <div class="tech">LLM</div>
+            <div class="tech">Docker</div>
           </div>
 
-          <div class="internship-image-wrapper">
-            <img src="ECGApp_2.gif" alt="ECG定位诊断及信息管理系统" class="internship-image">
-            <div class="image-caption">ECG定位诊断及信息管理系统 — 信息管理库 / 心律分析</div>
-          </div>
+          <div class="metrics internship-metrics">链接：GitHub：<a href="https://github.com/BoW-R/XRay" target="_blank" rel="noopener noreferrer">https://github.com/BoW-R/XRay</a> ｜ 在线地址：<a href="https://bowon.asia" target="_blank" rel="noopener noreferrer">https://bowon.asia</a></div>
         </div>
-
-        <div class="tech-list">
-          <div class="tech"><strong>技术栈：</strong></div>
-          <div class="tech">Python</div>
-          <div class="tech">PyQt</div>
-          <div class="tech">MySQL</div>
-          <div class="tech">3D 心脏建模</div>
-          <div class="tech">单片机</div>
-          <div class="tech">心电信号滤波</div>
-          <div class="tech">MVCCL</div>
-        </div>
-
-        <div class="metrics">指标：独立完成了从算法模型到桌面系统、硬件采集的全链路产品化落地，熟悉了 PyQt 桌面开发、3D 可视化、MySQL 信息管理与软硬协同的医疗 AI 系统构建流程。</div>
-
       </div>
 
 
