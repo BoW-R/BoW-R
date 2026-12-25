@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>任柏伍 - 项目履历2</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+    :root {
+      --blue: #0b5bd7;
+      --blue-dark: #074bb5;
+      --blue-light: #e9f0ff;
+      --text: #1a1a1a;
+      --gray: #6b7280;
+      --bg: #f5f7fc;
+      --radius: 0px;
+      --shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      font-family: "Inter", "PingFang SC", "Microsoft Yahei", sans-serif;
+    }
+
+    /* 更窄的纸张边距（更靠近纸张边沿） */
+    @page {
+      size: A4;
+      margin: 4mm;
+      /* 页面边距进一步减小为 4mm */
+    }
+
+    body {
+      background: var(--bg);
+      margin: 0;
+      padding: 4px;
+      /* 屏幕显示的外边距也极小化 */
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 容器宽度为 A4 宽度减去 @page 左右边距（4mm*2） */
+    .wrapper {
+      width: calc(210mm - 8mm);
+      max-width: 100%;
+      aspect-ratio: 210 / 297;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .wrapper {
+        width: calc(100% - 8px);
+        aspect-ratio: 210 / 297;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .wrapper {
+        box-shadow: none;
+        border-radius: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+    }
+
+    /* 内容内边距显著减小以减少左右与顶部留白 */
+    .content {
+      padding: 6mm 5mm;
+      /* 上下 6mm，左右 5mm */
+      box-sizing: border-box;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-bottom: 1px solid #eef2ff;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .meta {
+      color: var(--gray);
+      font-size: 11.5px;
+    }
+
+    .contact {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      color: var(--gray);
+      font-size: 11.5px;
+    }
+
+    h2.section {
+      font-size: 14.5px;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--blue);
+      border-left: 4px solid var(--blue);
+      padding-left: 8px;
+    }
+
+    .project {
+      margin-bottom: 8px;
+      padding: 8px;
+      background: #fbfdff;
+      border-radius: 6px;
+      border: 1px solid #eef6ff;
+      break-inside: avoid;
+      /* 避免跨页拆分过多 */
+      page-break-inside: avoid;
+    }
+
+    .project h3 {
+      margin: 0 0 6px 0;
+      font-size: 14px;
+      color: var(--blue-dark);
+    }
+
+    .project .role {
+      font-size: 11px;
+      color: var(--gray);
+      margin-bottom: 6px;
+    }
+
+    .project p {
+      margin: 6px 0;
+      line-height: 1.5;
+      font-size: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .pill {
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      padding: 4px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .tech-list {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .tech {
+      background: #e9f2ff;
+      color: var(--blue-dark);
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    .metrics {
+      margin-top: 6px;
+      color: var(--blue-dark);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    ul {
+      margin: 6px 0 0 14px;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* ================================
+       图片展示样式 - 可调整参数说明
+       ================================ */
+    
+    /* 【通用图片样式】所有图片的基础样式 */
+    .project-image {
+      /* ===== 可调整参数区域 ===== */
+      --image-max-width: 100%;      /* 图片最大宽度：100%=占满容器, 80%=占80% */
+      --image-border-radius: 0px;    /* 图片圆角：0px=直角, 10px=更圆 */
+      --image-shadow: 1 1px 1px rgba(0,0,0,0.1);  /* 图片阴影：none=无阴影 */
+      
+      width: auto;                   /* 宽度自动：auto=按比例, 也可以设固定值如300px */
+      max-width: var(--image-max-width);
+      height: auto;                  /* 高度自动：保持图片比例 */
+      max-height: 200px;             /* 最大高度：限制图片不会太高 */
+      border-radius: var(--image-border-radius);
+      box-shadow: var(--image-shadow);
+      transition: transform 0.2s ease;  /* 鼠标悬停动画：0.2s=动画时长 */
+      object-fit: contain;           /* 图片填充方式：contain=完整显示, cover=填满裁剪 */
+    }
+    
+    /* 【鼠标悬停效果】鼠标移到图片上时放大 */
+    .project-image:hover {
+      transform: scale(1.02);       /* 放大倍数：1.02=放大2%, 1.1=放大10%, 1=不放大 */
+    }
+    
+    /* 【图片说明文字】图片下方的小字 */
+    .image-caption {
+      font-size: 11px;              /* 字体大小：11px, 可以改12px或10px */
+      color: var(--gray);            /* 文字颜色：var(--gray)=灰色, #333=深灰, #666=浅灰 */
+      margin-top: 4px;               /* 与图片的距离：4px, 可以改更大或更小 */
+    }
+    
+    /* ================================
+       项目内图片布局（左侧文字+右侧图片）
+       ================================ */
+    
+    /* 【项目+图片容器】让文字和图片并排的容器 */
+    .project-with-image {
+      display: flex;                 /* flex布局：必须保持flex */
+      gap: 5px;                     /* 文字和图片的间距：15px, 改大间距更宽松 */
+    }
+    
+    /* 【左侧文字区域】项目内容（黑色字体部分） */
+    .project-content {
+      flex: 1;                       /* 占据剩余空间：1=自动填充 */
+    }
+    
+    /* ================================
+       LTE图片侧边栏（完全独立控制）
+       ================================ */
+    .lte-image-wrapper {
+      flex-shrink: 0;                /* 不被压缩：0=保持宽度, 1=可压缩 */
+      width: 280px;                  /* LTE侧边栏宽度：300px, 改大更宽 */
+      display: flex;
+      flex-direction: column;        /* 垂直排列：图片在上，说明在下 */
+      justify-content: flex-start;   /* LTE垂直对齐：flex-start=顶部, center=居中, flex-end=底部 */
+      align-items: center;           /* LTE水平对齐：center=居中, flex-start=左, flex-end=右 */
+      padding-top: 5px;             /* LTE图片顶部留白：20px */
+      margin-right: 0px;              /* LTE离右侧距离：0px=贴右, 10px=离右10px, -10px=超出 */
+      padding-right: 0px;             /* LTE右侧内边距 */
+    }
+    
+    .lte-image-wrapper .project-image {
+      max-height: 300px;             /* LTE图片最大高度：300px */
+      max-width: 100%;               /* LTE图片最大宽度 */
+    }
+    
+    /* ================================
+       垃圾桶图片侧边栏（完全独立控制）
+       ================================ */
+    .garbage-image-wrapper {
+      flex-shrink: 0;                /* 不被压缩：0=保持宽度, 1=可压缩 */
+      width: 280px;                  /* 垃圾桶侧边栏宽度：280px, 改大更宽 */
+      display: flex;
+      flex-direction: column;        /* 垂直排列：图片在上，说明在下 */
+      justify-content: flex-start;   /* 垃圾桶垂直对齐：flex-start=顶部, center=居中, flex-end=底部 */
+      align-items: center;           /* 垃圾桶水平对齐：center=居中, flex-start=左, flex-end=右 */
+      padding-top: 5px;             /* 垃圾桶图片顶部留白：20px */
+      margin-right: 0px;              /* 垃圾桶离右侧距离：0px=贴右, 10px=离右10px, -10px=超出 */
+      padding-right: 0px;             /* 垃圾桶右侧内边距 */
+    }
+    
+    .garbage-image-wrapper .project-image {
+      max-height: 290px;             /* 垃圾桶图片最大高度：290px */
+      max-width: 100%;               /* 垃圾桶图片最大宽度 */
+    }
+    
+    /* 如果需要进一步压缩请注意可读性与打印裁切 */
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+    <main class="content">
+
+      <h2 class="section">主要项目经历</h2>
+
+      <div class="project">
+        <div class="project-with-image">
+          <div class="project-content">
+            <h3>基于深度在线学习的CBTC无线通信故障预测与健康管理关键技术研究（参与、主要项目开发者）</h3>
+            <div class="role">时间：2025.01 — 2026.03 · 角色：算法设计之一 / 仿真设计</div>
+
+            <p>面向长期演进铁路移动通信系统（LTE-R），设计符合3GPP工业标准化的高保真LTE-R物理层模拟仿真平台，而后基于序列形状片段变换优化的多通道CNN进行模型训练，最终实现对LTE-R下行链路通信故障的准确预测。</p>
+
+            <p><strong>我的职责与贡献：</strong></p>
+            <ul>
+              <li>搭建领域内<strong>首个仿真平台</strong>：借助MATLAB的Simulation Toolbox以及LTE Toolbox，设计<strong>LTE-R下行链路仿真平台</strong>，注入六类物理层通信故障（同步失败、切换失败等）和六种代表性的高速铁路模拟场景（隧道、切换区域等）。最终生成了包含原始IQ波形、星座图、信道响应和关键性能指标（KPI）的多模态输出。</li>
+              <li>算法设计：模型结合了Shapelet变换、多通道CNN特征提取和SVM分类器等技术，通过提取区分性序列片段作为特征，实现了在LTE-R场景下提取唯一标识特定的类别，并对通信故障进行精准预测。</li>
+            </ul>
+
+            <div class="tech-list">
+              <div class="tech"><strong>技术栈：</strong></div>
+              <div class="tech">MATLAB</div>
+              <div class="tech">Simulation</div>
+              <div class="tech">LTE仿真</div>
+              <div class="tech">Shapelet</div>
+              <div class="tech">SVM</div>
+            </div>
+
+          </div>
+          <div class="lte-image-wrapper">
+            <img src="LTE.png" alt="LTE-R通信故障预测" class="project-image">
+            <div class="image-caption">LTE-R下行链路仿真平台及模型架构</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="pill"><strong>成果：</strong></div>
+          <div class="pill">先进轨道交通自主运行全国重点实验室开放课题（北京交通大学）（参与）</div>
+          <div class="pill">YAC-2026(EI)：A novel communication fault diagnosis method based on improved convolutional network with Shapelet transform...</div>
+        </div>
+
+        <div class="metrics">指标：通过搭建首个完整LTE-R下行链路仿真平台生成了多样化的仿真数据。所提出的模型在仿真数据上，与传统SVM和随机森林模型相比，分别提升了8.41%和9.60%的诊断准确率。</div>
+      </div>
+
+      <div class="project">
+        <div class="project-with-image">
+          <div class="project-content">
+            <h3>智能垃圾分类设备（基于改进检测算法的 YOLOv5）（项目负责人）</h3>
+            <div class="role">时间：2024.10 — 2025.04 · 角色：算法与部署 / 建模设计</div>
+
+            <p>项目设计了一套可嵌入边缘设备的实时目标检测与分拣系统，用于满足社区中小型垃圾分类站点的分类准确率与成本约束。（ps：项目更偏向于<strong>工程实现</strong>，而非理论研究）</p>
+
+            <p><strong>我的职责与贡献：</strong></p>
+            <ul>
+              <li>检测算法：采集垃圾分类数据集训练目标检测算法。针对机械运动导致的摄像机画面抖动或剧烈变化、及相机的视场无法精确覆盖用检测平台等问题，采用<strong>改进的抽帧算法及ROI算法</strong>来实现稳定识别垃圾种类。</li>
+              <li>模型部署：为了实际应用到工程中，将模型部署在<strong>NVIDIA Jetson Nano</strong>上实现实时检测，并通过与STM32进行通信，实现整机的电机调度。</li>
+              <li>建模设计：使用<strong>SolidWorks</strong>设计3D建模，并通过激光切割、3D打印等手段制作了部分核心零件，包括垃圾桶、支撑架等，最终完成了整机的组装。</li>
+              <li>零件采购：采购所需各种型号的零件，包括电机、传感器、电池等。</li>
+            </ul>
+          
+            <div class="tech-list">
+              <div class="tech"><strong>技术栈：</strong></div>
+              <div class="tech">Python</div>
+              <div class="tech">YOLOv5</div>
+              <div class="tech">SolidWorks</div>
+              <div class="tech">STM32</div>
+              <div class="tech">Jetson Nano</div>
+            </div>
+
+          </div>
+          <div class="garbage-image-wrapper">
+            <img src="垃圾桶.png" alt="智能垃圾分类设备" class="project-image">
+            <div class="image-caption">智能垃圾分类设备实物及算法流程</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="pill"><strong>成果：</strong></div>
+          <div class="pill">CIoTSC-2025(EI)：Intelligent Garbage Sorting Device Based on an Improved YOLOv5 Detection
+            Algorithm</div>
+          <div class="pill">2025年中国大学生工程实践与创新能力大赛江苏赛区二等奖</div>
+          <div class="pill">第二十七届中国机器人及人工智能大赛国家级三等奖、省级一等奖</div>
+        </div>
+
+        <div class="metrics">指标：在自建数据集上准确率达99.5%，延迟&lt;60 ms/帧(Jetson Nano)，即使在困难的照明等场景下，该系统依然保持了高识别精度。</div>
+      </div>
+
+      <div class="project">
+        <h3>高光谱图像分类可视化系统</h3>
+        <div class="role">时间：2025.09 — 2025.11 · 角色：数据可视化 / 前端开发</div>
+      
+        <p>构建一个将高光谱分类结果可视化的平台，支持光谱维度选择、伪彩渲染与分类结果交互分析，便于科研时进行数据可视化。</p>
+      
+        <p><strong>我的职责与贡献：</strong></p>
+        <ul>
+          <li>实现模型接入与数据可视化界面：数据集来源于houston2013_7与houston2018_7，模型采用开源模型TGRS_MLUDA作测试。</li>
+        </ul>
+      
+        <div class="tech-list">
+          <div class="tech"><strong>技术栈：</strong></div>
+          <div class="tech">Python</div>
+          <div class="tech">高光谱</div>
+          <div class="tech">遥感</div>
+          <div class="pill"><strong>成果：</strong></div>
+          <div class="pill">已申请一项软件著作权</div>
+        </div>
+        
+      </div>
+
+    </main>
+  </div>
+
+</body>
+
+</html>

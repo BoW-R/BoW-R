@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>任柏伍 - 实习履历</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+    :root {
+      --blue: #0b5bd7;
+      --blue-dark: #074bb5;
+      --blue-light: #e9f0ff;
+      --text: #1a1a1a;
+      --gray: #6b7280;
+      --bg: #f5f7fc;
+      --radius: 0px;
+      --shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      font-family: "Inter", "PingFang SC", "Microsoft Yahei", sans-serif;
+    }
+
+    @page {
+      size: A4;
+      margin: 4mm;
+    }
+
+    body {
+      background: var(--bg);
+      margin: 0;
+      padding: 4px;
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .wrapper {
+      width: calc(210mm - 8mm);
+      max-width: 100%;
+      aspect-ratio: 210 / 297;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .wrapper {
+        width: calc(100% - 8px);
+        aspect-ratio: 210 / 297;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .wrapper {
+        box-shadow: none;
+        border-radius: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+    }
+
+    .content {
+      padding: 6mm 5mm;
+      box-sizing: border-box;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-bottom: 1px solid #eef2ff;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .meta {
+      color: var(--gray);
+      font-size: 11.5px;
+    }
+
+    .contact {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      color: var(--gray);
+      font-size: 11.5px;
+    }
+
+    h2.section {
+      font-size: 14.5px;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--blue);
+      border-left: 4px solid var(--blue);
+      padding-left: 8px;
+    }
+
+    .internship {
+      margin-bottom: 8px;
+      padding: 10px;
+      background: #fbfdff;
+      border-radius: 6px;
+      border: 1px solid #eef6ff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .internship h3 {
+      margin: 0 0 5px 0;
+      font-size: 16px;
+      color: var(--blue-dark);
+    }
+
+    .role {
+      font-size: 11.5px;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+    .internship-with-image {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .internship-with-image .internship-content {
+      flex: 1;
+    }
+
+    .internship-with-image .internship-image-wrapper {
+      flex-shrink: 0;
+      width: 320px;
+      margin-top: 10px;
+    }
+
+    .internship-with-image .internship-image {
+      max-width: 100%;
+      max-height: 300px;
+    }
+
+    .internship-image-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .internship-image {
+      width: auto;
+      max-width: 80%;
+      height: auto;
+      max-height: 200px;
+      object-fit: contain;
+      border: 1px solid #eef2ff;
+      border-radius: 6px;
+      box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .internship-image:hover {
+      transform: scale(1.02);
+    }
+
+    .image-caption {
+      margin-top: 4px;
+      margin-bottom: 8px;
+      color: var(--gray);
+      text-align: center;
+      font-size: 10.5px;
+    }
+
+    .internship p {
+      margin: 6px 0;
+      line-height: 1.55;
+      font-size: 12px;
+    }
+
+    ul {
+      margin: 6px 0 0 14px;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .tech-list,
+    .row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .tech,
+    .pill {
+      padding: 4px 6px;
+      font-size: 11px;
+    }
+
+    .tech {
+      background: #e9f2ff;
+      color: var(--blue-dark);
+      border-radius: 6px;
+    }
+
+    .pill {
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      border-radius: 999px;
+    }
+
+    .note {
+      color: var(--gray);
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+
+    .metrics {
+      margin-top: 6px;
+      color: var(--blue-dark);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .image-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 0;
+      align-items: stretch;
+    }
+
+    .internship-content ul li:last-child {
+      margin-bottom: 0;
+    }
+
+    .image-row .internship-image-wrapper {
+      flex: 1;
+      width: auto;
+    }
+
+    .image-row .internship-image {
+      height: 190px;
+      width: auto;
+      max-width: 100%;
+      max-height: 190px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+    <main class="content">
+
+      <header>
+        <h1>任柏伍 — 实习履历</h1>
+        <div class="contact">
+          <div class="meta">📱 15371099713</div>
+          <div class="meta">📩 BoW_2004@163.com</div>
+          <div class="meta">📍 江苏 · 苏州</div>
+        </div>
+      </header>
+
+      <h2 class="section">实习概览</h2>
+      <p class="note">在睿创微纳技术股份有限公司苏州智能体开发部，参与响响智能体的前后端开发工作，围绕智能体产品功能完成工程实现与迭代。</p>
+
+      <h2 class="section">实习经历</h2>
+
+      <div class="internship">
+        <h3>睿创微纳技术股份有限公司 · 苏州智能体开发部</h3>
+        <div class="role">时间：2026.09 — 2026.11 · 岗位：AI应用开发实习生</div>
+
+        <div class="internship-with-image">
+          <div class="internship-content">
+            <p>参与响响智能体相关功能的前端与后端开发，协同完成从功能实现到接口联调的开发工作，围绕智能体产品功能完成工程实现与迭代。</p>
+
+            <p><strong>工作内容：</strong></p>
+            <ul>
+              <li><strong>前端开发：</strong>围绕响响智能体的业务需求，参与交互页面与功能模块实现，关注产品使用流程和交互体验。</li>
+              <li><strong>后端开发：</strong>参与智能体相关服务端业务逻辑、接口能力与数据处理功能的开发，支持产品功能落地。</li>
+              <li><strong>协同交付：</strong>配合前后端进行接口联调、问题定位与功能迭代，持续完善响响智能体的使用体验与运行稳定性。</li>
+            </ul>
+
+            <div class="tech-list">
+              <div class="tech"><strong>工作方向：</strong></div>
+              <div class="tech">智能体应用开发</div>
+              <div class="tech">前端开发</div>
+              <div class="tech">后端开发</div>
+              <div class="tech">接口联调</div>
+            </div>
+          </div>
+
+          <div class="internship-image-wrapper">
+            <img src="agent.png" alt="响响智能体项目界面" class="internship-image">
+            <div class="image-caption">响响智能体项目界面</div>
+          </div>
+        </div>
+
+        <div class="metrics">实习收获：通过参与响响智能体的前后端开发，进一步熟悉了智能体应用从需求理解、功能开发、接口协同到问题排查的工程化流程，提升了跨前后端协作与产品落地能力。</div>
+        
+      </div>
+
+      <h2 class="section">开发经历</h2>
+
+      <div class="internship">
+        <h3>室性早搏起源定位辅助诊断系统</h3>
+        <div class="role">时间：2025.02 — 2025.07 · 角色：算法设计 / 全栈开发</div>
+
+        <div class="internship-with-image">
+          <div class="internship-content">
+            <p>面向导管消融术前定位需求，设计并实现 ECG 心律失常分析与室性早搏起源定位管理系统，从心律与心搏两个层面分析患者心电信息，并将预测结果在 3D 心脏模型上进行起源定位可视化。</p>
+
+            <p><strong>工作内容：</strong></p>
+            <ul>
+              <li><strong>界面开发：</strong>基于 PyQt 构建系统主界面，集成心电波形显示、3D 心脏模型渲染与起源定位结果可视化模块。</li>
+              <li><strong>算法集成：</strong>接入多视图跨对比学习（MVCCL）模型，完成六类室性早搏起源的预测与定位展示。</li>
+              <li><strong>硬件协同：</strong>开发基于单片机与体表电极传感器的心电采集与滤波模块，实时获取心电波形并接入系统，构建软硬协同、AI 辅助的诊断方案。</li>
+            </ul>
+            
+          </div>
+        </div>
+
+        <div class="image-row">
+          <div class="internship-image-wrapper">
+            <img src="ECGApp_1.png" alt="AI辅助诊断系统" class="internship-image">
+            <div class="image-caption">AI辅助诊断系统 — 大模型诊断 / 3D 心脏模型 / 起源定位</div>
+          </div>
+
+          <div class="internship-image-wrapper">
+            <img src="ECGApp_2.gif" alt="ECG定位诊断及信息管理系统" class="internship-image">
+            <div class="image-caption">ECG定位诊断及信息管理系统 — 信息管理库 / 心律分析</div>
+          </div>
+        </div>
+
+        <div class="tech-list">
+          <div class="tech"><strong>技术栈：</strong></div>
+          <div class="tech">Python</div>
+          <div class="tech">PyQt</div>
+          <div class="tech">MySQL</div>
+          <div class="tech">3D 心脏建模</div>
+          <div class="tech">单片机</div>
+          <div class="tech">心电信号滤波</div>
+          <div class="tech">MVCCL</div>
+        </div>
+
+        <div class="metrics">指标：独立完成了从算法模型到桌面系统、硬件采集的全链路产品化落地，熟悉了 PyQt 桌面开发、3D 可视化、MySQL 信息管理与软硬协同的医疗 AI 系统构建流程。</div>
+
+      </div>
+
+
+    </main>
+  </div>
+
+</body>
+
+</html>

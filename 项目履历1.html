@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>任柏伍 - 项目履历1</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+    :root {
+      --blue: #0b5bd7;
+      --blue-dark: #074bb5;
+      --blue-light: #e9f0ff;
+      --text: #1a1a1a;
+      --gray: #6b7280;
+      --bg: #f5f7fc;
+      --radius: 0px;
+      --shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      font-family: "Inter", "PingFang SC", "Microsoft Yahei", sans-serif;
+    }
+
+    /* 更窄的纸张边距（更靠近纸张边沿） */
+    @page {
+      size: A4;
+      margin: 4mm;
+      /* 页面边距进一步减小为 4mm */
+    }
+
+    body {
+      background: var(--bg);
+      margin: 0;
+      padding: 4px;
+      /* 屏幕显示的外边距也极小化 */
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 容器宽度为 A4 宽度减去 @page 左右边距（4mm*2） */
+    .wrapper {
+      width: calc(210mm - 8mm);
+      max-width: 100%;
+      aspect-ratio: 210 / 297;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .wrapper {
+        width: calc(100% - 8px);
+        aspect-ratio: 210 / 297;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .wrapper {
+        box-shadow: none;
+        border-radius: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+    }
+
+    /* 内容内边距显著减小以减少左右与顶部留白 */
+    .content {
+      padding: 6mm 5mm;
+      /* 上下 6mm，左右 5mm */
+      box-sizing: border-box;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-bottom: 1px solid #eef2ff;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .meta {
+      color: var(--gray);
+      font-size: 11.5px;
+    }
+
+    .contact {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      color: var(--gray);
+      font-size: 11.5px;
+    }
+
+    h2.section {
+      font-size: 14.5px;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--blue);
+      border-left: 4px solid var(--blue);
+      padding-left: 8px;
+    }
+
+    .project {
+      margin-bottom: 8px;
+      padding: 8px;
+      background: #fbfdff;
+      border-radius: 6px;
+      border: 1px solid #eef6ff;
+      break-inside: avoid;
+      /* 避免跨页拆分过多 */
+      page-break-inside: avoid;
+    }
+
+    .project h3 {
+      margin: 0 0 6px 0;
+      font-size: 14px;
+      color: var(--blue-dark);
+    }
+
+    .project .role {
+      font-size: 11px;
+      color: var(--gray);
+      margin-bottom: 6px;
+    }
+
+    .project p {
+      margin: 6px 0;
+      line-height: 1.5;
+      font-size: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .pill {
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      padding: 4px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .tech-list {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .tech {
+      background: #e9f2ff;
+      color: var(--blue-dark);
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    .metrics {
+      margin-top: 6px;
+      color: var(--blue-dark);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    ul {
+      margin: 6px 0 0 14px;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* ================================
+       图片展示样式 - 可调整参数说明
+       ================================ */
+    
+    /* 【通用图片样式】所有图片的基础样式 */
+    .project-image {
+      /* ===== 可调整参数区域 ===== */
+      --image-max-width: 100%;      /* 图片最大宽度：100%=占满容器, 80%=占80% */
+      --image-border-radius: 6px;    /* 图片圆角：0px=直角, 10px=更圆 */
+      --image-shadow: 1 1px 1px rgba(0,0,0,0.1);  /* 图片阴影：none=无阴影 */
+      
+      width: auto;                   /* 宽度自动：auto=按比例, 也可以设固定值如300px */
+      max-width: var(--image-max-width);
+      height: auto;                  /* 高度自动：保持图片比例 */
+      max-height: 200px;             /* 最大高度：限制图片不会太高 */
+      border-radius: var(--image-border-radius);
+      box-shadow: var(--image-shadow);
+      transition: transform 0.2s ease;  /* 鼠标悬停动画：0.2s=动画时长 */
+      object-fit: contain;           /* 图片填充方式：contain=完整显示, cover=填满裁剪 */
+    }
+    
+    /* 【鼠标悬停效果】鼠标移到图片上时放大 */
+    .project-image:hover {
+      transform: scale(1.02);       /* 放大倍数：1.02=放大2%, 1.1=放大10%, 1=不放大 */
+    }
+    
+    /* 【图片说明文字】图片下方的小字 */
+    .image-caption {
+      font-size: 11px;              /* 字体大小：11px, 可以改12px或10px */
+      color: var(--gray);            /* 文字颜色：var(--gray)=灰色, #333=深灰, #666=浅灰 */
+      margin-top: 4px;               /* 与图片的距离：4px, 可以改更大或更小 */
+    }
+    
+    /* ================================
+       项目内图片布局（左侧文字+右侧图片）
+       ================================ */
+    
+    /* 【项目+图片容器】让文字和图片并排的容器 */
+    .project-with-image {
+      display: flex;                 /* flex布局：必须保持flex */
+      gap: 5px;                     /* 文字和图片的间距：15px, 改大间距更宽松 */
+    }
+    
+    /* 【左侧文字区域】项目内容（黑色字体部分） */
+    .project-content {
+      flex: 1;                       /* 占据剩余空间：1=自动填充 */
+    }
+    
+    /* ================================
+       ECG图片侧边栏（完全独立控制）
+       ================================ */
+    .ecg-image-wrapper {
+      flex-shrink: 0;                /* 不被压缩：0=保持宽度, 1=可压缩 */
+      width: 300px;                  /* ECG侧边栏宽度：300px, 改大更宽 */
+      display: flex;
+      flex-direction: column;        /* 垂直排列：图片在上，说明在下 */
+      justify-content: flex-start;   /* ECG垂直对齐：flex-start=顶部, center=居中, flex-end=底部 */
+      align-items: center;           /* ECG水平对齐：center=居中, flex-start=左, flex-end=右 */
+      padding-top: 5px;             /* ECG图片顶部留白：20px */
+      margin-right: 0px;              /* ECG离右侧距离：0px=贴右, 10px=离右10px, -10px=超出 */
+      padding-right: 0px;             /* ECG右侧内边距 */
+    }
+    
+    .ecg-image-wrapper .project-image {
+      max-height: 300px;             /* ECG图片最大高度：280px */
+      max-width: 100%;               /* ECG图片最大宽度 */
+    }
+    
+    /* ================================
+       钢轨图片侧边栏（完全独立控制）
+       ================================ */
+    .rail-image-wrapper {
+      flex-shrink: 0;                /* 不被压缩：0=保持宽度, 1=可压缩 */
+      width: 280px;                  /* 钢轨侧边栏宽度：300px, 改大更宽 */
+      display: flex;
+      flex-direction: column;        /* 垂直排列：图片在上，说明在下 */
+      justify-content: flex-start;   /* 钢轨垂直对齐：flex-start=顶部, center=居中, flex-end=底部 */
+      align-items: center;           /* 钢轨水平对齐：center=居中, flex-start=左, flex-end=右 */
+      padding-top: 5px;             /* 钢轨图片顶部留白：20px */
+      margin-right: 10px;              /* 钢轨离右侧距离：0px=贴右, 10px=离右10px, -10px=超出 */
+      padding-right: 0px;             /* 钢轨右侧内边距 */
+    }
+    
+    .rail-image-wrapper .project-image {
+      max-height: 290px;             /* 钢轨图片最大高度：280px */
+      max-width: 100%;               /* 钢轨图片最大宽度 */
+    }
+    
+    /* 如果需要进一步压缩请注意可读性与打印裁切 */
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+    <main class="content">
+
+      <header>
+        <h1>任柏伍 — 项目履历</h1>
+        <div class="contact">
+          <div class="meta">📱 15371099713</div>
+          <div class="meta">📩 BoW_2004@163.com</div>
+          <div class="meta">📍 江苏 · 苏州</div>
+        </div>
+      </header>
+
+      <h2 class="section">项目概览</h2>
+      <p class="meta">下列为近三年我负责或主要参与的科研、竞赛与工程化项目。每个条目包含项目背景、我的职责、技术要点与最终成果。</p>
+
+      <h2 class="section">主要项目经历</h2>
+
+      <div class="project">
+        <div class="project-with-image">
+          <div class="project-content">
+            <h3>基于多视图跨对比学习的室性早搏起源定位诊断研究（主持）</h3>
+            <div class="role">时间：2025.02 — 2026.10 · 角色：算法设计 / 共同第一作者</div>
+
+            <p>面向导管消融术前定位，针对PVC标注样本稀缺、相邻起源波形相似及跨医院差异，构建<strong>多掩码视图跨对比学习（MVCCL）</strong>框架。以12导联ECG图像中的窦性心搏与PVC片段为输入，联合训练对比表征和监督分类，实现六类起源定位，并通过三家医院的外部数据验证泛化能力。</p>
+
+            <p><strong>我的职责与贡献：</strong></p>
+            <ul>
+              <li>多视图增强：设计<strong>诊断信息感知掩码（DIAM）</strong>，结合梯度和局部统计保留诊断区域、抑制高频噪声；以<strong>自适应软掩码（ASM）</strong>学习像素级权重，滤除背景干扰并保留弱导联波形，形成互补视图。</li>
+              <li>特征提取与联合训练：基于ResNet构建多尺度提取器和非对称编码器，联合优化跨视图对比损失与起源分类损失；利用困难负样本队列及视图差异约束，提高相近起源的区分能力并减少对噪声的依赖。</li>
+              <li>可视化分析：通过Grad-CAM和t-SNE可视化特征空间，验证模型对诊断区域的关注及不同起源的分离性。</li>
+              <li>多中心验证：以苏大附一院873名患者的术前ECG构建内部数据集（DS1），按术中有效消融靶点标注；另取三家医院176名患者的数据（DS2）仅作外部验证，检验跨中心定位表现。</li>
+            </ul>
+          </div>
+          <div class="ecg-image-wrapper">
+            <img src="ECG.png" alt="ECG项目架构图" class="project-image">
+            <div class="image-caption">MVCCL室性早搏起源定位模型架构</div>
+          </div>
+        </div>
+        
+        <div class="tech-list">
+          <div class="tech"><strong>技术栈：</strong></div>
+          <div class="tech">Python</div>
+          <div class="tech">PyTorch</div>
+          <div class="tech">PyQt</div>
+          <div class="tech">ResNet</div>
+          <div class="tech">跨对比学习</div>
+          <div class="tech">DIAM</div>
+          <div class="tech">ASM</div>
+          <div class="tech">ECG图像处理</div>
+        </div>
+
+        <div class="row">
+          <div class="pill"><strong>成果：</strong></div>
+          <div class="pill">软件著作权已获登记</div>
+          <div class="pill">2025年海峡两岸暨港澳地区大学生计算机创新作品赛国家级二等奖</div>
+          <div class="pill">2025年中国大学生计算机设计大赛国家级二等奖、省级特等奖</div>
+          <div class="pill">JBHI，SCI Q1，已投稿</div>
+        </div>
+
+        <div class="metrics">指标：内部测试集（DS1）准确率94.4%、F1-score 92.1%；多中心外部验证集（DS2）准确率88.6%、F1-score 76.5%。</div>
+      </div>
+
+      <div class="project">
+        <div class="project-with-image">
+          <div class="project-content">
+            <h3>基于自优化分层密度聚类算法的钢轨疲劳诊断研究（主持）</h3>
+            <div class="role">时间：2025.02 — 2025.09 · 角色：课题主持人 / 算法研发</div>
+
+            <p>为解决传统诊断方法在复杂条件下识别钢轨疲劳阶段的局限性，提出了一种<strong>自优化的基于层级密度的聚类方法</strong>用于钢轨疲劳诊断。结合声发射（AE）技术，在钢轨拉伸测试中捕捉弹性应力波信号。
+            优化方法相比层次聚类（HC）和K-means，平均提升了0.14和0.205的F1分数准确率，从而实现了对钢轨疲劳进展阶段的精确区分。
+            </p>
+
+            <p><strong>我的职责与贡献：</strong></p>
+            <ul>
+              <li>拉伸试验：对钢轨试样进行拉伸实验，通过声发射传感器采集AE信号，并采用材料学方法为采样数据添加疲劳阶段标签，并补充至基准数据集。</li>
+              <li>数据处理：采用<strong>PCA主成分分析</strong>对AE信号进行特征压缩和降维处理。</li>
+              <li>算法改进：提出<strong>基于轮廓系数优化的分层密度聚类算法(SC-OPTICS)</strong>，通过改进有序点聚类(OPTICS)的可达性-图分割策略，该框架通过SC引导优化动态调整可达距离图中的<strong>聚类分离阈值</strong>，从而显著提升噪声鲁棒性。</li>
+            </ul>
+            <div class="tech-list">
+              <div class="tech"><strong>技术栈：</strong></div>
+              <div class="tech">MATLAB</div>
+              <div class="tech">OPTICS</div>
+              <div class="tech">PCA</div>
+              <div class="tech">时频分析</div>
+              <div class="tech">声发射</div>
+            </div>
+
+          </div>
+          <div class="rail-image-wrapper">
+            <img src="钢轨.png" alt="钢轨疲劳诊断算法" class="project-image">
+            <div class="image-caption">钢轨疲劳诊断</div>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="pill"><strong>成果：</strong></div>
+          <div class="pill">WCAE-2025(EI)：A study of rail fatigue diagnosis based on optimized hierarchical density-based clustering</div>
+          <div class="pill">秦惠䇹与李政道中国大学生见习进修基金(主持)</div>
+          <div class="pill">苏州大学轨道交通学院课外学术科研基金(主持)</div>
+          <div class="pill">已申请一项发明专利（返修中）</div>
+        </div>
+
+        <div class="metrics">指标：实验表明，在自建数据集上本方法F1值达93.62%，显著高于传统层次聚类与K-means方法。</div>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+
+</html>

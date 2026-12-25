@@ -1,0 +1,388 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>任柏伍 - 简历</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+    :root {
+      --blue: #0b5bd7;
+      --blue-dark: #074bb5;
+      --blue-light: #e9f0ff;
+      --text: #1a1a1a;
+      --gray: #6b7280;
+      --bg: #f5f7fc;
+      --radius: 0px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+      font-family: "Inter", "PingFang SC", "Microsoft Yahei", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      margin: 0;
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrapper {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      aspect-ratio: 1/1.414;
+      max-width: 1200px;
+      width: 100%;
+      background: white;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    /* ------------ 左侧栏 ------------- */
+    .sidebar {
+      background: linear-gradient(180deg, var(--blue), var(--blue-dark));
+      color: #fff;
+      padding: 32px 24px;
+    }
+
+    .sidebar h3 {
+      margin-top: 28px;
+      font-size: 16px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+
+    .item {
+      margin: 10px 0;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      margin: 4px 6px 4px 0;
+    }
+
+    /* ------------ 主体栏 ------------- */
+    .content {
+      padding: 40px 48px;
+      position: relative;
+    }
+
+    .profile-text {
+      padding-right: 180px;
+    }
+
+    .header {
+      margin-bottom: 20px;
+    }
+
+    .profile-photo {
+      position: absolute;
+      top: 40px;
+      right: 25px;
+      width: 180px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 0px;
+      border: 3px solid var(--blue-light);
+      box-shadow: 
+        0 8px 16px rgba(0,0,0,0.2),
+        0 4px 8px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+      transform: perspective(800px) rotateY(-3deg);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-photo:hover {
+      transform: perspective(800px) rotateY(0deg) scale(1.02);
+      box-shadow: 
+        0 12px 24px rgba(0,0,0,0.25),
+        0 6px 12px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    .name-title h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--gray);
+      margin-top: 6px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--blue);
+      border-left: 4px solid var(--blue);
+      padding-left: 10px;
+    }
+
+    ul {
+      margin: 8px 0 0 0;
+      padding-left: 20px;
+      line-height: 1.55;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    /* ------------- 响应式布局 ------------- */
+    @media (max-width: 900px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+
+    <!-- 左侧侧栏 -->
+    <aside class="sidebar">
+      <h3>联系方式</h3>
+      <div class="item">📱 15371099713</div>
+      <div class="item">📩 BoW_2004@163.com</div>
+      <div class="item">📍 江苏 · 苏州</div>
+
+      <h3>涉猎领域</h3>
+      <div class="item">机器视觉 / 信号处理 / 医疗影像 / 声发射 / 具身智能 / VLA</div>
+
+      <h3>语言能力</h3>
+      <div class="item">中文（母语）</div>
+      <div class="item">英语（熟练）</div>
+
+      <h3>证书</h3>
+      <div class="item">计算机二级</div>
+      <div class="item">CET-4</div>
+      <div class="item">CET-6</div>
+
+      <h3>技能栈</h3>
+      <div class="badge">DeepLearning</div>
+      <div class="badge">C/Cpp</div>
+      <div class="badge">Python</div>
+      <div class="badge">MATLAB</div>
+      <div class="badge">JS</div>
+      <div class="badge">嵌入式</div>
+      <div class="badge">PyTorch</div>
+      <div class="badge">Linux</div>
+      <div class="badge">CAD</div>
+      <div class="badge">SolidWorks</div>
+      <div class="badge">LaTeX</div>
+      <div class="badge">Git</div>
+      <div class="badge">Office</div>
+      <div class="badge">PS</div>
+      <div class="badge">AE</div>
+
+      <h3>荣誉</h3>
+      <div class="item">
+        2023-2024学年苏州大学
+        <div style="margin-left: 16px; margin-top: 8px; font-size: 13px; opacity: 0.9;">
+          • 优秀团员<br>
+          • 三好学生<br>
+          • 学习优秀一等奖<br>
+          • 创新创业二等奖<br>
+          • 文体活动专项奖<br>
+          • 综合奖
+        </div>
+      </div>
+      <div class="item" style="margin-top: 16px;">
+        2024-2025学年苏州大学
+        <div style="margin-left: 16px; margin-top: 8px; font-size: 13px; opacity: 0.9;">
+          • 三好学生<br>
+          • 学习优秀二等奖<br>
+          • 创新创业特等奖<br>
+          • 社会工作专项奖<br>
+          • 综合奖
+        </div>
+      </div>
+      <div class="item" style="margin-top: 16px;">
+        2025-2026学年苏州大学
+        <div style="margin-left: 16px; margin-top: 8px; font-size: 13px; opacity: 0.9;">
+          • 三好学生<br>
+          • 学习优秀一等奖<br>
+          • 创新创业一等奖<br>
+          • 文体活动专项奖<br>
+          • 综合奖
+        </div>
+      </div>
+
+      <h3>社会实践与志愿公益</h3>
+      <div class="item">联合国 UNV Online Volunteer</div>
+      <div class="item">UNDP - Movers4Climate</div>
+      <div class="item">知行计划 - AI4Education</div>
+      <div class="item">2025 青年绿色长征大型科考活动</div>
+      <div class="item">红十字会 - 博爱青春</div>
+
+      <h3>个人主页</h3>
+      <div class="item">https://bow-r.github.io/BoW-R/</div>
+
+
+    </aside>
+
+    <!-- 右侧主体内容 -->
+    <main class="content">
+      <img src="证件照4.jpg" alt="任柏伍" class="profile-photo">
+      <div class="header">
+        <div class="name-title">
+          <h1>任柏伍</h1>
+        </div>
+
+      <h2>个人简介</h2>
+      <p class="profile-text">
+        <strong>中共党员</strong>，苏州大学23级本科生，拥有扎实的工程基础与科研能力。
+        曾参与<strong>国际化拔尖创新人才培养项目</strong>（人工智能：大模型推理、多智能体协作与智能决策算法；芝加哥大学徐海峰教授）</strong>系统学习深度学习等知识。
+        并通过深度学习、机器学习等方法，完成过医疗影像、无线通信 、声发射等领域的相关工作，具备丰富的实践经验。
+        <strong>曾多次带领团队获得国家级、省级竞赛奖项，主持或参与多项科研项目并有多篇论文录用。</strong>
+      </p>
+
+      <h2>教育背景</h2>
+      <p><strong>苏州大学 · 轨道交通学院 · 轨道交通信号与控制专业(自动化、交通交叉)</strong> · <span class="meta">2027届 · 绩点排名7/61 · 综合排名5/61(8%)</p>
+      <p><strong>华中科技大学 · 电子信息与通信学院 · 信息与通信工程(具身VLA方向)</strong> · <span class="meta">2027年入学</p>
+      
+
+      <h2>科研项目</h2>
+      <ul>
+
+        <li>
+          <strong>会议论文</strong>
+          <ul style="margin-top: 4px; padding-left: 18px;">
+            <li style="margin-top: 10px;">
+              <strong>WCAE-2025</strong><br>
+              <span class="meta">
+                论文：<em>A Study of Rail Fatigue Diagnosis Based on Optimized Hierarchical Density-Based Clustering（一作）</em><br>
+                研究要点：基于轮廓系数对分层密度聚类方法进行自适应优化改进，并使用拉伸试验得到的钢轨疲劳声发射数据集进行训练。<br>
+              </span>
+            </li>
+
+            <li>
+              <strong>CIoTSC-2025</strong><br>
+              <span class="meta">
+                论文：<em>Intelligent Garbage Sorting Device Based on an Improved YOLOv5 Detection Algorithm（一作）</em><br>
+                研究要点：基于YOLO目标检测算法，开发了一套实时目标检测与智能垃圾分拣系统。<br>
+              </span>
+            </li>
+
+
+            <li style="margin-top: 10px;">
+              <strong>YAC-2026</strong><br>
+              <span class="meta">
+                论文：<em>A novel communication fault diagnosis method based on improved convolutional network with Shapelet transform and SVM classifier（二作）</em><br>
+                研究要点：搭建LTE-R通信仿真平台，通过注入通信故障及高铁场景仿真故障数据，并设计了一种通信故障诊断方法。
+              </span>
+            </li>
+            
+          </ul>
+        </li>
+
+        <li>
+          <strong>期刊论文（已投稿）</strong>
+          <ul style="margin-top: 4px; padding-left: 18px;">
+
+            <li>
+              <strong>Journal of Biomedical and Health Informatics（JBHI，SCI Q1期刊）</strong><br>
+              <span class="meta">
+                论文题目：<em>Multi-Mask-View Cross-Contrastive Learning on ECG images for PVC Origin Localization</em><br>
+                研究要点：提出多视图跨对比学习（MVCCL）框架，结合诊断信息感知掩码（DIAM）与自适应软掩码（ASM），联合优化对比学习和监督分类，完成六类室性早搏起源定位并进行多中心外部验证。<br>
+                关键词：室性早搏起源定位、ECG图像、多视图跨对比学习、DIAM、ASM<br>
+                角色：<strong>共同第一作者</strong>、项目负责人
+              </span>
+            </li>
+            
+          </ul>
+        </li>
+
+
+        <li style="margin-top: 14px;">
+          <strong>秦惠䇹与李政道中国大学生见习进修基金（主持）</strong><br>
+          <div class="meta">
+            基于多任务学习的钢轨疲劳诊断与寿命预测方法研究
+          </div>
+        </li>
+
+        <li>
+          <strong>先进轨道交通自主运行全国重点实验室开放课题（参与）</strong><br>
+          <div class="meta">
+            基于深度在线学习的CBTC无线通信故障预测与健康管理关键技术研究
+          </div>
+        </li>
+
+        <li>
+          <strong>国家级大学生创新创业训练计划（参与）</strong><br>
+          <div class="meta">
+            城轨供电回流系统时空多尺度演变的柔性接地控制方法研究
+          </div>
+        </li>
+
+        <li>
+          <strong>其余科研项目</strong>
+          <ul>
+            <li class="meta">苏州大学轨道交通学院课外学术科研基金（主持）</li>
+            <li class="meta"><strong>软件著作权：</strong>基于对比学习的心律失常起源定位系统</li>
+            <li class="meta"><strong>国家发明专利：</strong>一种声发射疲劳诊断与裂纹长度预测方法、装置及介质</li>
+          </ul>
+        </li>
+
+      </ul>
+      
+      <h2>实习经历</h2>
+      <ul>
+        <li>
+          <strong>睿创微纳技术股份有限公司 · 苏州智能体开发部</strong><br>
+          <span class="meta">
+            职位：AI应用开发实习生<br>
+            在睿创微纳苏州智能体开发部参与"响响智能体"的产品工程落地，负责前端交互实现、后端业务接口开发及跨端联调迭代。
+          </span>
+        </li>
+      </ul>
+
+      <h2>竞赛奖项</h2>
+      <ul>
+          <li><strong>2025/2026年（第18/19届）中国大学生计算机设计大赛</strong> — 国家级二等奖</li>
+          <li><strong>2025年（第二十届）海峡两岸暨港澳地区大学生计算机创新作品赛全国总决赛</strong> — 国家级二等奖</li>
+          <li><strong>第二十七届中国机器人及人工智能大赛（全国总决赛）</strong> — 国家级三等奖</li>
+          <li><strong>“新大陆杯”2025 江苏省大学生计算机设计大赛</strong> — 省级特等奖</li>
+          <li><strong>CRAIC 第27届江苏省机器人及人工智能大赛</strong> — 省级一等奖</li>
+          <li><strong>全国大学生数学竞赛</strong>（非数学A类） — 省级一等奖</li>
+          <li><strong>江苏大学生创新大赛（2025）</strong> — 省级二等奖</li>
+          <li><strong>2025 年中国大学生工程实践与创新能力大赛</strong> — 省级二等奖</li>
+          <li><strong>江苏省高等数学竞赛</strong>（本科一级 A 组） — 省级二等奖</li>
+          <li><strong>第十六届蓝桥杯 Python</strong> （大学 A 组）— 省级三等奖</li>
+      </ul>
+
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>
