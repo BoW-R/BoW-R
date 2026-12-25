@@ -225,13 +225,8 @@
 
     .internship-prose .internship-shot {
       float: right;
-      width: 180px;
-      margin: 1px 0 4px 10px;
-      padding: 4px;
-      background: #fff;
-      border: 1px solid #e8effa;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      width: 230px;
+      margin: 2px 0 6px 14px;
     }
 
     .internship-prose .internship-shot a {
@@ -244,15 +239,23 @@
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 4px;
+      object-fit: contain;
+      border: 1px solid #eef2ff;
+      border-radius: 6px;
+      box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .internship-prose .internship-shot img:hover {
+      transform: scale(1.02);
     }
 
     .internship-prose .shot-caption {
-      margin-top: 3px;
+      margin-top: 4px;
+      margin-bottom: 8px;
       color: var(--gray);
-      font-size: 9.5px;
-      line-height: 1.3;
       text-align: center;
+      font-size: 10.5px;
     }
 
     ul {
@@ -345,7 +348,7 @@
       </header>
 
       <h2 class="section">实习概览</h2>
-      <p class="note">在睿创微纳技术股份有限公司苏州智能体开发部参与“响响·数字员工平台”（内部代号 Neo）研发，负责 build.check / test.run 的依赖自装与执行链路修复，并参与相关前后端迭代。</p>
+      <p class="note">参与“响响·数字员工平台”（内部代号 Neo）研发，负责 build.check / test.run 依赖自装与执行链路治理，并参与任务看板、Git 交付、Trace 排查、运营工作台与交付回执等前后端修复。</p>
 
       <h2 class="section">实习经历</h2>
 
@@ -362,23 +365,23 @@
 
         <p><strong>项目简介：</strong>“响响·数字员工平台”（内部代号 Neo）是面向研发协作的 AI 数字员工平台。用户以自然语言提交任务后，平台将需求拆解为可追踪、可恢复、可回放的任务流，由开发、测试等数字员工协同完成需求澄清、方案设计、编码实现、构建测试与产物交付；前端采用 Vue 3 Web / Electron，后端为 Node.js + PostgreSQL。</p>
 
-        <p><strong>核心修复：</strong>我主要负责 <strong>build.check / test.run</strong> 的依赖自装与执行链路修复。针对新项目缺环境、缺依赖时构建测试失败的问题，梳理了 Node/Python 项目的依赖探测与安装逻辑，覆盖 npm/pnpm/yarn、requirements/venv 和 pytest；同时对比 local-docker 与 Jenkins Linux/Windows，定位工具链 PATH 注入、缓存挂载、多套 Node 安装决策、pnpm/Corepack 启动不一致及两套 Python venv 等问题。</p>
+        <p><strong>我的工作：</strong>参与项目描述单行省略与编辑查看优化，实现任务流转时间持久化、卡片展示及同列倒序；修复多仓推送勾选范围、推送目标遗漏和交付物异仓问题；分析源码交付下 build.check 未注入、test.run 漏识别 go.mod 及产物契约不一致等 Trace 矛盾；修复 YOLO 模式取消勾选仍自动推送，为项目成员候选补充部门展示与搜索。</p>
 
-        <p>在此基础上设计了 <strong>EnvironmentPreparationPlan</strong> 统一抽象，收敛依赖探测、安装命令、缓存策略、错误码与回执，并给出 P0/P1/P2 分阶段修复路线与跨入口回归测试；同时结合 Trace 排查 test.run 漏识别 go.mod、Go 工具未进入 PATH 导致退出 127，以及交付回执与产物快照不一致等链路问题，并参与多仓推送、任务流转时间、重新规划约束等前后端迭代。</p>
+        <p>围绕 <strong>build.check / test.run</strong> 梳理 Node/Python 依赖自装、工具链 PATH、缓存与跨后端差异，提出 EnvironmentPreparationPlan 统一抽象及分阶段修复方案；修复运营工作台动态资源缓存导致的切页报错；统一重新规划约束提示与后端校验；对齐交付回执与产物快照轮次。</p>
 
         <div class="tech-list">
           <div class="tech"><strong>重点方向：</strong></div>
+          <div class="tech">Vue 3 / React</div>
+          <div class="tech">Node.js</div>
+          <div class="tech">PostgreSQL</div>
+          <div class="tech">Git 交付</div>
           <div class="tech">build.check</div>
           <div class="tech">test.run</div>
-          <div class="tech">依赖自装</div>
-          <div class="tech">Docker</div>
-          <div class="tech">Jenkins</div>
-          <div class="tech">Node.js</div>
-          <div class="tech">Python</div>
-          <div class="tech">缓存治理</div>
+          <div class="tech">Trace</div>
+          <div class="tech">执行链路</div>
         </div>
 
-        <div class="metrics">实习收获：形成了从源码/Trace 核验到统一抽象与回归测试设计的复杂执行链路问题定位能力。</div>
+        <div class="metrics">实习收获：在多模块前后端修复、Trace 归因和 build.check / test.run 执行链路治理中，提升了复杂系统的问题定位、方案设计与交付能力。</div>
       </div>
 
       <h2 class="section">开发经历</h2>
