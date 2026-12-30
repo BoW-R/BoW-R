@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>任柏伍 - 实习履历</title>
 
   <style>
@@ -345,6 +345,29 @@
       max-width: 100%;
       max-height: 165px;
     }
+
+    /* A4 单页填充：放大实习截图与正文排版，减少底部空白 */
+    .content { padding: 5mm 5mm 4mm; }
+    h2.section { margin-top: 8px; margin-bottom: 6px; }
+    .internship-note { font-size: 12.2px; line-height: 1.55; }
+    .internship-prose { padding: 14px 16px; }
+    .internship-prose .internship-shot {
+      float: none;
+      width: 100%;
+      margin: 5px 0 8px;
+    }
+    .internship-prose .internship-shot img {
+      display: block;
+      width: 100%;
+      height: 340px;
+      max-height: none;
+      object-fit: contain;
+      background: #fff;
+    }
+    .internship-prose .shot-caption { margin-top: 3px; margin-bottom: 4px; text-align: center; font-size: 11px; }
+    .internship-prose p { margin: 5px 0; font-size: 13.1px; line-height: 1.66; }
+    .internship-prose .work-list { margin-top: 4px; font-size: 12.8px; line-height: 1.6; }
+    .internship-prose .work-list li { margin-bottom: 6px; }
   </style>
 </head>
 
@@ -363,7 +386,7 @@
       </header>
 
       <h2 class="section">实习概览</h2>
-      <p class="note">参与“响响·数字员工平台”（内部代号 Neo）研发，负责任务看板、Git 交付、Trace 排查、build.check / test.run 执行链路治理、运营工作台与交付一致性等多个模块的前后端修复。</p>
+      <p class="meta">参与“响响·数字员工平台”（内部代号 Neo）研发，聚焦 AI 数字员工任务执行链路治理与交付稳定性建设。</p>
 
       <h2 class="section">实习经历</h2>
 
@@ -373,7 +396,7 @@
 
         <div class="internship-shot">
           <a href="https://xiangxiang.raytrontek.com/" target="_blank" rel="noopener noreferrer">
-            <img src="xiangxiang-board.png" alt="响响·数字员工平台任务看板">
+            <img src="assets/xiangxiang-board.png" alt="响响·数字员工平台任务看板">
           </a>
           <div class="shot-caption">响响·数字员工平台任务看板</div>
         </div>
@@ -382,64 +405,19 @@
 
         <p><strong>我的工作：</strong></p>
         <ul class="work-list">
+          <li><strong>build.check / test.run 重构：</strong>将原有执行链路改为 <strong>build service</strong> 与 <strong>task 调度器</strong>，由服务层统一管理构建检查、测试执行、环境依赖、工具链与任务调度，解决 build.check 未注入、test.run 缺失 Go 工具链、Node/Python 依赖及 PATH 不一致等执行失败问题。</li>
+          <li><strong>执行链路治理：</strong>围绕 build service 与 task 调度器重构任务执行、依赖准备、结果回传与 Trace 定位，提升构建测试任务执行的一致性、可恢复性与可观测性。</li>
           <li><strong>看板与项目体验：</strong>项目描述单行省略；任务流转时间展示并按最近活动倒序。</li>
           <li><strong>多仓 Git 交付：</strong>修复推送范围、目标遗漏、交付物异仓及 YOLO 自动推送问题。</li>
-          <li><strong>Trace 与执行链路：</strong>分析 build.check 未注入、test.run 缺 Go 工具链等执行失败。</li>
-          <li><strong>依赖自装治理：</strong>梳理 Node/Python 依赖、工具链 PATH 与缓存，提出 EnvironmentPreparationPlan 方案。</li>
+          <li><strong>环境准备与依赖治理：</strong>梳理 Node/Python 依赖、工具链 PATH 与缓存，为构建测试任务提供统一的环境准备。</li>
           <li><strong>运营工作台：</strong>修复发布后动态资源缓存导致的页面切换报错。</li>
           <li><strong>重新规划：</strong>统一空约束提示与校验，支持同一失败后按需重新规划。</li>
           <li><strong>交付一致性：</strong>对齐交付回执与产物快照轮次，避免前后端状态不一致。</li>
           <li><strong>协作与成员：</strong>成员候选显示所属部门并支持搜索，解决同名成员区分问题。</li>
         </ul>
+</div>
 
-      </div>
-
-      <h2 class="section">开发经历</h2>
-
-      <div class="internship">
-        <h3>研途智策（YanTu AI）—— AI 保研规划与申请辅导平台</h3>
-        <div class="role">时间：2026.12 — 至今 · 角色：全栈开发</div>
-
-        <div class="internship-content">
-          <p>面向中国大陆本科生（尤其苏州大学本科生）的 AI 保研规划与申请辅导平台，覆盖背景评估、苏大推免政策咨询、院校定位、夏令营/预推免检索、导师匹配、套磁邮件草稿与长期规划，并配套知识库中心与独立运营控制台。</p>
-
-          <p><strong>工作内容：</strong></p>
-          <ul>
-            <li><strong>全栈架构：</strong>基于 React 18 + TypeScript + Vite 构建学生端与运营控制台，后端采用 FastAPI + SQLAlchemy 2 + SQLite，实现 JWT 鉴权、接口校验、数据持久化及 Docker Compose + Nginx 部署。</li>
-            <li><strong>AI 与知识库：</strong>接入 OpenAI 兼容大模型，落地多轮对话、六维背景评估、苏大政策分析、院校定位、招生检索、导师匹配及中英文套磁草稿；统一管理政策、院校、导师、通知与评价，支持引用来源展示，并在无模型凭证时降级为本地知识分析。</li>
-            <li><strong>运营与质量：</strong>支持飞书、保研网数据源同步及知识/文件导入、精选链接、发布记录、运行配置、审计日志和学生账号管理；补充自动化测试、安全校验、使用指南与部署文档。</li>
-          </ul>
-
-          <div class="image-row">
-            <div class="internship-image-wrapper">
-              <img src="yantu-home.png" alt="研途智策学生端首页" class="internship-image">
-              <div class="image-caption">研途智策 — 学生端首页 / 六大快捷入口</div>
-            </div>
-
-            <div class="internship-image-wrapper">
-              <img src="yantu-knowledge.png" alt="研途智策知识库中心" class="internship-image">
-              <div class="image-caption">知识库中心 — 知识条目 / 院校与导师评价</div>
-            </div>
-          </div>
-
-          <div class="tech-list">
-            <div class="tech"><strong>技术栈：</strong></div>
-            <div class="tech">React</div>
-            <div class="tech">TypeScript</div>
-            <div class="tech">Vite</div>
-            <div class="tech">FastAPI</div>
-            <div class="tech">SQLAlchemy</div>
-            <div class="tech">SQLite</div>
-            <div class="tech">LLM</div>
-            <div class="tech">Docker</div>
-          </div>
-
-          <div class="metrics internship-metrics">链接：GitHub：<a href="https://github.com/BoW-R/XRay" target="_blank" rel="noopener noreferrer">https://github.com/BoW-R/XRay</a> ｜ 在线地址：<a href="https://bowon.asia" target="_blank" rel="noopener noreferrer">https://bowon.asia</a></div>
-        </div>
-      </div>
-
-
-    </main>
+      </main>
   </div>
 
 </body>

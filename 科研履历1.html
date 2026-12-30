@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>任柏伍 - 项目履历1</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>任柏伍 - 科研履历</title>
 
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
@@ -291,7 +291,24 @@
     }
     
     /* 如果需要进一步压缩请注意可读性与打印裁切 */
-  </style>
+
+    /* A4 单页适配：在保持原字号与结构的前提下收紧少量间距 */
+    .content { padding: 5mm 5mm 4mm; }
+    h2.section { margin-top: 7px; margin-bottom: 5px; }
+    .project { margin-bottom: 5px; padding: 7px 8px; }
+    .project h3 { margin-bottom: 4px; }
+    .project .role { margin-bottom: 4px; }
+    .project p { margin: 4px 0; line-height: 1.42; }
+    ul { margin-top: 4px; line-height: 1.38; }
+    li { margin-bottom: 4px; }
+    .tech-list, .row { margin-top: 4px; }
+    .metrics { margin-top: 4px; }
+  
+    /* 科研履历1：新增分析描述后微调间距，保持单页 A4 */
+    .project { margin-bottom: 3px; padding: 5px 8px; }
+    .project p { margin: 2px 0; }
+    .project ul { margin-top: 2px; }
+</style>
 </head>
 
 <body>
@@ -300,7 +317,7 @@
     <main class="content">
 
       <header>
-        <h1>任柏伍 — 项目履历</h1>
+        <h1>任柏伍 — 科研履历</h1>
         <div class="contact">
           <div class="meta">📱 15371099713</div>
           <div class="meta">📩 BoW_2004@163.com</div>
@@ -308,10 +325,10 @@
         </div>
       </header>
 
-      <h2 class="section">项目概览</h2>
-      <p class="meta">下列为近三年我负责或主要参与的科研、竞赛与工程化项目。每个条目包含项目背景、我的职责、技术要点与最终成果。</p>
+      <h2 class="section">科研概览</h2>
+      <p class="meta">下列为近三年我负责或主要参与的科研项目。每个条目包含项目背景、我的职责、技术要点与最终成果。</p>
 
-      <h2 class="section">主要项目经历</h2>
+      <h2 class="section">主要科研经历</h2>
 
       <div class="project">
         <div class="project-with-image">
@@ -327,10 +344,11 @@
               <li>特征提取与联合训练：基于ResNet构建多尺度提取器和非对称编码器，联合优化跨视图对比损失与起源分类损失；利用困难负样本队列及视图差异约束，提高相近起源的区分能力并减少对噪声的依赖。</li>
               <li>可视化分析：通过Grad-CAM和t-SNE可视化特征空间，验证模型对诊断区域的关注及不同起源的分离性。</li>
               <li>多中心验证：以苏大附一院873名患者的术前ECG构建内部数据集（DS1），按术中有效消融靶点标注；另取三家医院176名患者的数据（DS2）仅作外部验证，检验跨中心定位表现。</li>
+            <li>消融分析：对比 DIAM/ASM 等策略，并用 Grad-CAM、t-SNE 验证特征可分性。</li>
             </ul>
           </div>
           <div class="ecg-image-wrapper">
-            <img src="ECG.png" alt="ECG项目架构图" class="project-image">
+            <img src="assets/ECG.png" alt="ECG项目架构图" class="project-image">
             <div class="image-caption">MVCCL室性早搏起源定位模型架构</div>
           </div>
         </div>
@@ -373,6 +391,7 @@
               <li>拉伸试验：对钢轨试样进行拉伸实验，通过声发射传感器采集AE信号，并采用材料学方法为采样数据添加疲劳阶段标签，并补充至基准数据集。</li>
               <li>数据处理：采用<strong>PCA主成分分析</strong>对AE信号进行特征压缩和降维处理。</li>
               <li>算法改进：提出<strong>基于轮廓系数优化的分层密度聚类算法(SC-OPTICS)</strong>，通过改进有序点聚类(OPTICS)的可达性-图分割策略，该框架通过SC引导优化动态调整可达距离图中的<strong>聚类分离阈值</strong>，从而显著提升噪声鲁棒性。</li>
+            <li>对比分析：与 HC、K-means 对比，验证 SC-OPTICS 的阶段划分与噪声鲁棒性。</li>
             </ul>
             <div class="tech-list">
               <div class="tech"><strong>技术栈：</strong></div>
@@ -385,7 +404,7 @@
 
           </div>
           <div class="rail-image-wrapper">
-            <img src="钢轨.png" alt="钢轨疲劳诊断算法" class="project-image">
+            <img src="assets/钢轨.png" alt="钢轨疲劳诊断算法" class="project-image">
             <div class="image-caption">钢轨疲劳诊断</div>
           </div>
         </div>

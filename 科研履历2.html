@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>任柏伍 - 项目履历2</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>任柏伍 - 科研履历</title>
 
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
@@ -291,7 +291,10 @@
     }
     
     /* 如果需要进一步压缩请注意可读性与打印裁切 */
-  </style>
+  
+    /* 科研履历2：新增实验说明后仅收紧卡片外边距，保持单页 A4 */
+    .project { margin-bottom: 4px; padding: 6px 8px; }
+</style>
 </head>
 
 <body>
@@ -299,7 +302,16 @@
   <div class="wrapper">
     <main class="content">
 
-      <h2 class="section">主要项目经历</h2>
+      <header>
+        <h1>任柏伍 — 科研履历</h1>
+        <div class="contact">
+          <div class="meta">📱 15371099713</div>
+          <div class="meta">📩 BoW_2004@163.com</div>
+          <div class="meta">📍 江苏 · 苏州</div>
+        </div>
+      </header>
+
+      <h2 class="section">主要科研经历</h2>
 
       <div class="project">
         <div class="project-with-image">
@@ -313,6 +325,8 @@
             <ul>
               <li>搭建领域内<strong>首个仿真平台</strong>：借助MATLAB的Simulation Toolbox以及LTE Toolbox，设计<strong>LTE-R下行链路仿真平台</strong>，注入六类物理层通信故障（同步失败、切换失败等）和六种代表性的高速铁路模拟场景（隧道、切换区域等）。最终生成了包含原始IQ波形、星座图、信道响应和关键性能指标（KPI）的多模态输出。</li>
               <li>算法设计：模型结合了Shapelet变换、多通道CNN特征提取和SVM分类器等技术，通过提取区分性序列片段作为特征，实现了在LTE-R场景下提取唯一标识特定的类别，并对通信故障进行精准预测。</li>
+            <li>基线评估：与 SVM、随机森林对比，验证多通道 CNN 故障诊断效果。</li>
+              <li>实验设置：覆盖六类故障与六种高铁场景，验证模型跨场景泛化表现。</li>
             </ul>
 
             <div class="tech-list">
@@ -326,7 +340,7 @@
 
           </div>
           <div class="lte-image-wrapper">
-            <img src="LTE.png" alt="LTE-R通信故障预测" class="project-image">
+            <img src="assets/LTE.png" alt="LTE-R通信故障预测" class="project-image">
             <div class="image-caption">LTE-R下行链路仿真平台及模型架构</div>
           </div>
         </div>
@@ -354,6 +368,7 @@
               <li>模型部署：为了实际应用到工程中，将模型部署在<strong>NVIDIA Jetson Nano</strong>上实现实时检测，并通过与STM32进行通信，实现整机的电机调度。</li>
               <li>建模设计：使用<strong>SolidWorks</strong>设计3D建模，并通过激光切割、3D打印等手段制作了部分核心零件，包括垃圾桶、支撑架等，最终完成了整机的组装。</li>
               <li>零件采购：采购所需各种型号的零件，包括电机、传感器、电池等。</li>
+            <li>整机联调：在 Jetson Nano 上验证检测实时性，并联调 STM32 电机调度。</li>
             </ul>
           
             <div class="tech-list">
@@ -367,7 +382,7 @@
 
           </div>
           <div class="garbage-image-wrapper">
-            <img src="垃圾桶.png" alt="智能垃圾分类设备" class="project-image">
+            <img src="assets/垃圾桶.png" alt="智能垃圾分类设备" class="project-image">
             <div class="image-caption">智能垃圾分类设备实物及算法流程</div>
           </div>
         </div>
@@ -383,29 +398,7 @@
         <div class="metrics">指标：在自建数据集上准确率达99.5%，延迟&lt;60 ms/帧(Jetson Nano)，即使在困难的照明等场景下，该系统依然保持了高识别精度。</div>
       </div>
 
-      <div class="project">
-        <h3>高光谱图像分类可视化系统</h3>
-        <div class="role">时间：2025.09 — 2025.11 · 角色：数据可视化 / 前端开发</div>
-      
-        <p>构建一个将高光谱分类结果可视化的平台，支持光谱维度选择、伪彩渲染与分类结果交互分析，便于科研时进行数据可视化。</p>
-      
-        <p><strong>我的职责与贡献：</strong></p>
-        <ul>
-          <li>实现模型接入与数据可视化界面：数据集来源于houston2013_7与houston2018_7，模型采用开源模型TGRS_MLUDA作测试。</li>
-        </ul>
-      
-        <div class="tech-list">
-          <div class="tech"><strong>技术栈：</strong></div>
-          <div class="tech">Python</div>
-          <div class="tech">高光谱</div>
-          <div class="tech">遥感</div>
-          <div class="pill"><strong>成果：</strong></div>
-          <div class="pill">已申请一项软件著作权</div>
-        </div>
-        
-      </div>
-
-    </main>
+      </main>
   </div>
 
 </body>

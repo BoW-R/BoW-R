@@ -1,10 +1,10 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>任柏伍 - 简历</title>
+  <title>任柏伍 - 个人简历</title>
 
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
@@ -159,6 +159,12 @@
         text-align: center;
       }
     }
+
+    /* A4 单页适配：保持原风格并避免底部裁切 */
+    .content { padding: 22px 42px 18px; }
+    h2 { margin-top: 10px; margin-bottom: 4px; }
+    ul { margin-top: 4px; line-height: 1.42; }
+    li { margin-bottom: 3px; }
   </style>
 </head>
 
@@ -231,8 +237,8 @@
           • 学习优秀一等奖<br>
           • 创新创业一等奖<br>
           • 文体活动专项奖<br>
-          • 综合奖
-        </div>
+          • 综合奖<br>
+        • 周氏优秀学生奖学金</div>
       </div>
 
       <h3>社会实践与志愿公益</h3>
@@ -250,7 +256,7 @@
 
     <!-- 右侧主体内容 -->
     <main class="content">
-      <img src="证件照4.jpg" alt="任柏伍" class="profile-photo">
+      <img src="assets/证件照4.jpg" alt="任柏伍" class="profile-photo">
       <div class="header">
         <div class="name-title">
           <h1>任柏伍</h1>
@@ -259,17 +265,17 @@
       <h2>个人简介</h2>
       <p class="profile-text">
         <strong>中共党员</strong>，苏州大学23级本科生，拥有扎实的工程基础与科研能力。
-        曾参与<strong>国际化拔尖创新人才培养项目</strong>（人工智能：大模型推理、多智能体协作与智能决策算法；芝加哥大学徐海峰教授）</strong>系统学习深度学习等知识。
+        曾参与<strong>国际化拔尖创新人才培养项目</strong>（人工智能：大模型推理、多智能体协作与智能决策算法；芝加哥大学徐海峰教授）系统学习深度学习等知识。
         并通过深度学习、机器学习等方法，完成过医疗影像、无线通信 、声发射等领域的相关工作，具备丰富的实践经验。
         <strong>曾多次带领团队获得国家级、省级竞赛奖项，主持或参与多项科研项目并有多篇论文录用。</strong>
       </p>
 
       <h2>教育背景</h2>
-      <p><strong>苏州大学 · 轨道交通学院 · 轨道交通信号与控制专业(自动化、交通交叉)</strong> · <span class="meta">2027届 · 绩点排名7/61 · 综合排名5/61(8%)</p>
-      <p><strong>华中科技大学 · 电子信息与通信学院 · 信息与通信工程(具身VLA方向)</strong> · <span class="meta">2027年入学</p>
+      <p><strong>苏州大学 · 轨道交通学院 · 轨道交通信号与控制专业(自动化、交通交叉)</strong> · <span class="meta">2027届 · 绩点排名7/61 · 综合排名5/61(8%)</span></p>
+      <p><strong>华中科技大学 · 电子信息与通信学院 · 信息与通信工程(具身VLA方向)</strong> · <span class="meta">2027年入学</span></p>
       
 
-      <h2>科研项目</h2>
+      <h2>科研经历</h2>
       <ul>
 
         <li>
@@ -353,15 +359,22 @@
 
       </ul>
       
-      <h2>实习经历</h2>
+      <h2>项目经历</h2>
+<ul>
+  <li>
+    <strong>研途智策（YanTu AI）—— AI 保研规划与申请辅导平台</strong><br>
+    <span class="meta">全栈开发｜基于 React + FastAPI + SQLite 构建，汇聚 18,130 位导师记录与 42,675 条评价，当前使用人数上百人。</span>
+  </li>
+  <li>
+    <strong>具身智能 VLA 模型复现与 RoboLab 仿真评测</strong><br>
+    <span class="meta">模型复现 / 仿真评测｜整合 π0.5、VoLoAgent 与 RoboLab，覆盖 VLA 推理、任务编排与仿真评测链路。</span>
+  </li>
+</ul>
+<h2>实习经历</h2>
       <ul>
         <li>
           <strong>睿创微纳技术股份有限公司 · 苏州智能体开发部</strong><br>
-          <span class="meta">
-            职位：AI应用开发实习生<br>
-            在睿创微纳苏州智能体开发部参与“响响·数字员工平台”（内部代号 Neo）研发，负责任务看板、Git 交付、Trace 排查、build.check / test.run 执行链路治理、运营工作台与交付一致性等多模块前后端修复。
-          </span>
-        </li>
+          <span class="meta">AI应用开发实习生｜参与“响响·数字员工平台”（Neo）研发，重点负责将 build.check / test.run 链路重构为 build service 与 task 调度器，并参与任务看板、Git 交付、Trace 排查等前后端开发。</span></li>
       </ul>
 
       <h2>竞赛奖项</h2>
@@ -379,10 +392,10 @@
       </ul>
 
 
-    </main>
+    
 
   </div>
 
-</body>
+</main></div></body>
 
 </html>

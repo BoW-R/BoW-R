@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>任柏伍 - 简历总览</title>
-
+  <title>任柏伍 - 个人简历</title>
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
 
@@ -101,44 +101,6 @@
       background: var(--blue);
     }
 
-    /* 翻页按钮 */
-    .flip-btn {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 999;
-      width: 50px;
-      height: 100px;
-      background: var(--blue);
-      color: white;
-      border: none;
-      border-radius: 0;
-      cursor: pointer;
-      font-size: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-      opacity: 0.7;
-    }
-
-    .flip-btn:hover {
-      opacity: 1;
-      background: var(--blue-dark);
-    }
-
-    .flip-btn.prev {
-      left: 20px;
-    }
-
-    .flip-btn.next {
-      right: 20px;
-    }
-
-    .flip-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
 
     /* 页面容器 */
     .pages-container {
@@ -768,9 +730,6 @@
         justify-content: center;
       }
 
-      .flip-btn {
-        display: none;
-      }
 
       .project-with-image-total {
         flex-direction: column;
@@ -788,37 +747,339 @@
         text-align: center;
       }
     }
-  </style>
+  
+
+    /* ========================================
+       顶部导航：分类标签 + 多页分类的 1/2 子选项
+       ======================================== */
+    .nav-bar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 10px;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      background: white;
+      padding: 10px 18px;
+      border-radius: 0px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 8px 16px;
+      border: 2px solid var(--blue);
+      background: white;
+      color: var(--blue);
+      border-radius: 0px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover { background: var(--blue); color: white; }
+    .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .page-indicator {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    .page-tab {
+      flex-shrink: 0;
+      border: 1px solid #cbd5e1;
+      background: white;
+      color: var(--gray);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .page-tab:hover { border-color: var(--blue); background: var(--blue-light); color: var(--blue); }
+    .page-tab.active { border-color: var(--blue); background: var(--blue); color: white; }
+
+    .nav-group {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .nav-parent { position: relative; }
+
+    .nav-parent::after {
+      content: "›";
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 13px;
+      line-height: 1;
+      opacity: .75;
+    }
+
+    .nav-submenu {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 0;
+      margin-left: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: max-width .2s ease, margin-left .2s ease, opacity .15s ease;
+    }
+
+    .nav-group:hover .nav-submenu,
+    .nav-group.submenu-open .nav-submenu,
+    .nav-group:focus-within .nav-submenu {
+      max-width: 80px;
+      margin-left: 5px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-subitem {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: white;
+      color: var(--gray);
+      font: inherit;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      transition: all .18s;
+    }
+
+    .nav-subitem:hover { border-color: var(--blue); background: var(--blue-light); color: var(--blue); }
+    .nav-subitem.active { border-color: var(--blue); background: var(--blue); color: white; }
+
+    /* ========================================
+       A4 单页版式（所有履历页）
+       ======================================== */
+    .wrapper-resume {
+      aspect-ratio: 1 / 1.414;
+      overflow: hidden;
+    }
+
+    .wrapper-project {
+      min-height: 0;
+      height: auto;
+      aspect-ratio: 210 / 297;
+      overflow: hidden;
+    }
+
+    /* 个人简历：在 A4 比例内微调间距，避免底部内容被裁切 */
+    .wrapper-resume .content-resume-total { padding: 22px 42px 18px; }
+    .wrapper-resume .content-resume-total h2 { margin-top: 10px; margin-bottom: 4px; }
+    .wrapper-resume .content-resume-total ul { margin-top: 4px; line-height: 1.42; }
+    .wrapper-resume .content-resume-total li { margin-bottom: 3px; }
+
+    /* 实习履历：放大截图与正文，铺满单页 A4 */
+    #page-1 .content-project-total { padding: 5mm 5mm 4mm; }
+    #page-1 h2.section-total { margin-top: 8px; margin-bottom: 6px; }
+    #page-1 .internship-note-total { font-size: 12.2px; line-height: 1.55; }
+    #page-1 .internship-prose { padding: 14px 16px; }
+    #page-1 .internship-prose .internship-shot {
+      float: none;
+      width: 100%;
+      margin: 5px 0 8px;
+    }
+    #page-1 .internship-prose .internship-shot img {
+      display: block;
+      width: 100%;
+      height: 340px;
+      max-height: none;
+      object-fit: contain;
+      background: #fff;
+    }
+    #page-1 .internship-prose .shot-caption { margin-top: 3px; margin-bottom: 4px; text-align: center; font-size: 11px; }
+    #page-1 .internship-prose p { margin: 5px 0; font-size: 13.1px; line-height: 1.66; }
+    #page-1 .internship-prose .work-list { margin-top: 4px; font-size: 12.8px; line-height: 1.6; }
+    #page-1 .internship-prose .work-list li { margin-bottom: 6px; }
+
+    /* 项目履历：研途智策 + 具身智能整合项目，两项目卡片同页 */
+    #page-2 .content-project-total { padding: 5mm 5mm 4mm; }
+    #page-2 h2.section-total { margin-top: 7px; margin-bottom: 5px; }
+    #page-2 .project-total { margin-bottom: 6px; padding: 8px 10px; }
+    #page-2 .project-total h3 { margin-bottom: 4px; font-size: 14.5px; }
+    #page-2 .project-total .role-total { margin-bottom: 4px; }
+    #page-2 .project-total p { margin: 4px 0; line-height: 1.42; font-size: 12px; }
+    #page-2 .project-total ul { margin-top: 4px; line-height: 1.38; font-size: 12px; }
+    #page-2 .project-total li { margin-bottom: 3px; }
+    #page-2 .project-total .tech-list-total { margin-top: 5px; }
+    #page-2 .project-total .metrics-total { margin-top: 4px; line-height: 1.35; }
+    #page-2 .yantu-project-total .image-row-total { display: flex; gap: 10px; align-items: flex-start; margin-top: 6px; }
+    #page-2 .yantu-project-total .image-row-total figure { flex: 1; margin: 0; display: flex; flex-direction: column; align-items: center; }
+    #page-2 .yantu-project-total .image-row-total img { width: auto; max-width: 100%; height: 150px; max-height: 150px; object-fit: contain; border: 1px solid #eef2ff; border-radius: 6px; box-shadow: 1px 1px 1px rgba(0,0,0,.1); transition: transform .2s ease; }
+    #page-2 .yantu-project-total .image-row-total img:hover { transform: scale(1.02); }
+    #page-2 .yantu-project-total .image-caption-total { margin-top: 2px; text-align: center; font-size: 10.5px; line-height: 1.25; }
+    #page-2 .yantu-project-total .metrics-total { margin-top: 4px; line-height: 1.35; }
+    #page-2 .yantu-project-total .metrics-total a { color: var(--blue-dark); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(7,75,181,.28); }
+    #page-2 .vla-project-total { align-items: flex-start; }
+    #page-2 .vla-project-total .project-content-total { flex: 1; min-width: 0; }
+    #page-2 .vla-project-total ul { font-size: 11.6px; line-height: 1.36; }
+    #page-2 .vla-project-total p { font-size: 11.8px; line-height: 1.4; }
+    #page-2 .vla-project-total .tech-list-total { margin-top: 5px; }
+    #page-2 .vla-image-wrapper-total { flex-shrink: 0; width: 300px; display: flex; flex-direction: column; align-items: center; padding-top: 5px; }
+    #page-2 .vla-image-wrapper-total .project-image-total { width: 100%; max-width: 100%; max-height: none; height: auto; object-fit: contain; border: 1px solid #eef2ff; border-radius: 6px; box-shadow: 1px 1px 1px rgba(0,0,0,.1); }
+    #page-2 .vla-image-wrapper-total .image-caption-total { margin-top: 2px; margin-bottom: 5px; text-align: center; font-size: 10px; line-height: 1.2; }
+
+    /* 科研履历1：两张科研卡片同页 */
+    #page-3 .content-project-total { padding: 5mm 5mm 4mm; }
+    #page-3 h2.section-total { margin-top: 7px; margin-bottom: 5px; }
+    #page-3 .project-total { margin-bottom: 5px; padding: 7px 8px; }
+    #page-3 .project-total h3 { margin-bottom: 4px; }
+    #page-3 .project-total .role-total { margin-bottom: 4px; }
+    #page-3 .project-total p { margin: 4px 0; line-height: 1.42; }
+    #page-3 .project-total ul { margin-top: 4px; line-height: 1.38; }
+    #page-3 .project-total li { margin-bottom: 4px; }
+    #page-3 .project-total .tech-list-total,
+    #page-3 .project-total .row-total { margin-top: 4px; }
+    #page-3 .project-total .metrics-total { margin-top: 4px; }
+
+    @media (max-width: 1100px) {
+      .pages-container { margin-top: 145px; }
+    }
+
+    /* 其他项目经历1/2：进一步放大字号、留白与配图，铺满A4 */
+    #page-5 .content-project-total,
+    #page-6 .content-project-total { padding: 6mm 5mm 5mm; }
+    #page-5 h2.section-total,
+    #page-6 h2.section-total { margin-top: 10px; margin-bottom: 7px; font-size: 16px; }
+    #page-5 .meta-project-total,
+    #page-6 .meta-project-total { font-size: 12.6px; line-height: 1.65; }
+    #page-5 .project-total,
+    #page-6 .project-total { margin-bottom: 11px; padding: 12px 12px 13px; }
+    #page-5 .project-total h3,
+    #page-6 .project-total h3 { margin-bottom: 6px; font-size: 16px; }
+    #page-5 .project-total .role-total,
+    #page-6 .project-total .role-total { margin-bottom: 6px; font-size: 12.4px; }
+    #page-5 .project-total p,
+    #page-6 .project-total p { margin: 6px 0; font-size: 13.4px; line-height: 1.6; }
+    #page-5 .project-total ul,
+    #page-6 .project-total ul { margin-top: 6px; font-size: 13.1px; line-height: 1.58; }
+    #page-5 .project-total li,
+    #page-6 .project-total li { margin-bottom: 6px; }
+    #page-5 .project-total .tech-list-total,
+    #page-5 .project-total .row-total,
+    #page-6 .project-total .tech-list-total,
+    #page-6 .project-total .row-total { margin-top: 7px; }
+    #page-5 .project-total .tech-total,
+    #page-5 .project-total .pill-total,
+    #page-6 .project-total .tech-total,
+    #page-6 .project-total .pill-total { font-size: 12px; padding: 5px 7px; }
+    #page-5 .project-total .metrics-total,
+    #page-6 .project-total .metrics-total { margin-top: 7px; font-size: 12.6px; line-height: 1.5; }
+    #page-5 .project-total .image-caption-total,
+    #page-6 .project-total .image-caption-total { margin-top: 5px; font-size: 12px; }
+    #page-5 .llama-image-wrapper-total,
+    #page-5 .translation-image-wrapper-total,
+    #page-6 .thesis-image-wrapper-total { width: 330px; padding-top: 34px; }
+    #page-5 .llama-image-wrapper-total .project-image-total,
+    #page-5 .translation-image-wrapper-total .project-image-total,
+    #page-6 .thesis-image-wrapper-total .project-image-total { max-height: 320px; }
+
+    /* 其他项目经历1：主页面轻微收紧避免溢出 */
+    #page-5 .project-total { margin-bottom: 8px; padding: 11px 11px 12px; }
+    #page-5 .project-total p { font-size: 13.1px; line-height: 1.55; }
+    #page-5 .project-total ul { font-size: 12.9px; line-height: 1.54; }
+    #page-5 .project-total li { margin-bottom: 5px; }
+
+    /* 项目履历：在新增准确数据口径后收紧少量间距，保持单页 A4 */
+    #page-2 .content-project-total { padding: 5mm 5mm 3.5mm; }
+    #page-2 h2.section-total { margin-top: 6px; margin-bottom: 4px; }
+    #page-2 .project-total { margin-bottom: 4px; padding: 7px 9px; }
+    #page-2 .project-total p { margin: 3px 0; line-height: 1.38; }
+    #page-2 .project-total ul { margin-top: 3px; line-height: 1.34; }
+    #page-2 .project-total li { margin-bottom: 2px; }
+    #page-2 .project-total .tech-list-total { margin-top: 4px; }
+
+    /* 科研履历1：新增分析描述后微调间距，保持单页 A4 */
+    #page-3 .project-total { margin-bottom: 3px; padding: 5px 8px; }
+    #page-3 .project-total p { margin: 2px 0; }
+    #page-3 .project-total ul { margin-top: 2px; }
+
+    /* 其他项目经历1：新增描述后使用适中字号与间距，保持单页 A4 */
+    #page-5 .content-project-total { padding: 5mm 5mm 4mm; }
+    #page-5 h2.section-total { margin-top: 8px; margin-bottom: 6px; font-size: 15.5px; }
+    #page-5 .meta-project-total { font-size: 12px; line-height: 1.55; }
+    #page-5 .project-total { margin-bottom: 8px; padding: 10px 11px 12px; }
+    #page-5 .project-total h3 { margin-bottom: 5px; font-size: 15.5px; }
+    #page-5 .project-total .role-total { margin-bottom: 5px; font-size: 12px; }
+    #page-5 .project-total p { margin: 5px 0; font-size: 13.3px; line-height: 1.56; }
+    #page-5 .project-total ul { margin-top: 5px; font-size: 13px; line-height: 1.52; }
+    #page-5 .project-total li { margin-bottom: 4px; }
+    #page-5 .project-total .tech-list-total,
+    #page-5 .project-total .row-total { margin-top: 6px; }
+    #page-5 .project-total .tech-total,
+    #page-5 .project-total .pill-total { font-size: 12px; padding: 5px 7px; }
+    #page-5 .project-total .metrics-total { margin-top: 6px; font-size: 12.4px; line-height: 1.45; }
+    #page-5 .project-total .image-caption-total { margin-top: 4px; font-size: 11.5px; }
+    #page-5 .llama-image-wrapper-total,
+    #page-5 .translation-image-wrapper-total { width: 330px; padding-top: 8px; }
+    #page-5 .llama-image-wrapper-total .project-image-total,
+    #page-5 .translation-image-wrapper-total .project-image-total { max-height: 310px; }
+
+    /* 科研履历2：新增实验说明后仅收紧卡片外边距，保持单页 A4 */
+    #page-4 .project-total { margin-bottom: 4px; padding: 6px 8px; }
+</style>
 </head>
 
 <body>
-  <!-- 导航栏 -->
+  <!-- 顶部导航栏（无左右固定翻页箭头） -->
   <div class="nav-bar">
     <button class="nav-btn" id="btn-prev" onclick="changePage(-1)">◀ 上一页</button>
-    <div class="page-indicator">
-      <div class="page-dot active" onclick="goToPage(0)" title="简历"></div>
-      <div class="page-dot" onclick="goToPage(1)" title="实习履历"></div>
-      <div class="page-dot" onclick="goToPage(2)" title="项目履历1"></div>
-      <div class="page-dot" onclick="goToPage(3)" title="项目履历2"></div>
-      <div class="page-dot" onclick="goToPage(4)" title="项目履历3"></div>
-      <span id="page-text">1/5</span>
+    <div class="page-indicator" id="resume-nav" aria-label="简历页面导航">
+      <button type="button" class="page-tab active" data-page="0" onclick="goToPage(0)">个人简历</button>
+      <button type="button" class="page-tab" data-page="1" onclick="goToPage(1)">实习履历</button>
+      <button type="button" class="page-tab" data-page="2" onclick="goToPage(2)">项目履历</button>
+      <div class="nav-group" data-group="research">
+        <button type="button" class="page-tab nav-parent" data-page="3" onclick="goToPage(3)" aria-haspopup="true" aria-expanded="false">科研履历</button>
+        <div class="nav-submenu" role="menu" aria-label="科研履历子页面">
+          <button type="button" class="nav-subitem" data-page="3" onclick="goToPage(3)" role="menuitem">1</button>
+          <button type="button" class="nav-subitem" data-page="4" onclick="goToPage(4)" role="menuitem">2</button>
+        </div>
+      </div>
+      <div class="nav-group" data-group="other">
+        <button type="button" class="page-tab nav-parent" data-page="5" onclick="goToPage(5)" aria-haspopup="true" aria-expanded="false">其他项目经历</button>
+        <div class="nav-submenu" role="menu" aria-label="其他项目经历子页面">
+          <button type="button" class="nav-subitem" data-page="5" onclick="goToPage(5)" role="menuitem">1</button>
+          <button type="button" class="nav-subitem" data-page="6" onclick="goToPage(6)" role="menuitem">2</button>
+        </div>
+      </div>
+      <span id="page-text">1/7</span>
     </div>
     <button class="nav-btn" id="btn-next" onclick="changePage(1)">下一页 ▶</button>
   </div>
 
-  <!-- 翻页按钮 -->
-  <button class="flip-btn prev" id="flip-prev" onclick="changePage(-1)">◀</button>
-  <button class="flip-btn next" id="flip-next" onclick="changePage(1)">▶</button>
-
   <!-- 键盘提示 -->
   <div class="keyboard-hint">使用 ← → 或 A D 键翻页</div>
 
-  <!-- 页面容器 -->
   <div class="pages-container">
-    
-    <!-- 第1页：简历.html -->
-    <div class="page active" id="page-0">
-      <div class="wrapper-resume">
+    <!-- 第1页：个人简历 -->
+    <div class="page active" id="page-0" data-page-name="个人简历">
+<div class="wrapper-resume">
         <aside class="sidebar-resume">
           <h3>联系方式</h3>
           <div class="item">📱 15371099713</div>
@@ -883,8 +1144,8 @@
               • 学习优秀一等奖<br>
               • 创新创业一等奖<br>
               • 文体活动专项奖<br>
-              • 综合奖
-            </div>
+              • 综合奖<br>
+            • 周氏优秀学生奖学金</div>
           </div>
 
           <h3>社会实践与志愿公益</h3>
@@ -899,7 +1160,7 @@
         </aside>
 
         <main class="content-resume-total">
-          <img src="证件照4.jpg" alt="任柏伍" class="profile-photo-resume">
+          <img src="assets/证件照4.jpg" alt="任柏伍" class="profile-photo-resume">
           <div class="header-resume">
             <div class="name-title-resume">
               <h1>任柏伍</h1>
@@ -915,10 +1176,10 @@
           </p>
 
           <h2>教育背景</h2>
-          <p><strong>苏州大学 · 轨道交通学院 · 轨道交通信号与控制专业(自动化、交通交叉)</strong> · <span class="meta-resume-total">2027届 · 绩点排名7/61 · 综合排名5/61(8%)</p>
-          <p><strong>华中科技大学 · 电子信息与通信学院 · 信息与通信工程(具身VLA方向)</strong> · <span class="meta-resume-total">2027年入学</p>
+          <p><strong>苏州大学 · 轨道交通学院 · 轨道交通信号与控制专业(自动化、交通交叉)</strong> · <span class="meta-resume-total">2027届 · 绩点排名7/61 · 综合排名5/61(8%)</span></p>
+          <p><strong>华中科技大学 · 电子信息与通信学院 · 信息与通信工程(具身VLA方向)</strong> · <span class="meta-resume-total">2027年入学</span></p>
 
-          <h2>科研与项目经验</h2>
+          <h2>科研经历</h2>
           <ul>
             <li>
               <strong>会议论文</strong>
@@ -988,15 +1249,22 @@
             </li>
           </ul>
 
-          <h2>实习经历</h2>
+          <h2>项目经历</h2>
+<ul>
+  <li>
+    <strong>研途智策（YanTu AI）—— AI 保研规划与申请辅导平台</strong><br>
+    <span class="meta-resume-total">全栈开发｜基于 React + FastAPI + SQLite 构建，汇聚 18,130 位导师记录与 42,675 条评价，当前使用人数上百人。</span>
+  </li>
+  <li>
+    <strong>具身智能 VLA 模型复现与 RoboLab 仿真评测</strong><br>
+    <span class="meta-resume-total">模型复现 / 仿真评测｜整合 π0.5、VoLoAgent 与 RoboLab，覆盖 VLA 推理、任务编排与仿真评测链路。</span>
+  </li>
+</ul>
+<h2>实习经历</h2>
           <ul>
             <li>
               <strong>睿创微纳技术股份有限公司 · 苏州智能体开发部</strong><br>
-              <span class="meta-resume-total">
-                职位：AI应用开发实习生<br>
-                在睿创微纳苏州智能体开发部参与“响响·数字员工平台”（内部代号 Neo）研发，负责任务看板、Git 交付、Trace 排查、build.check / test.run 执行链路治理、运营工作台与交付一致性等多模块前后端修复。
-              </span>
-            </li>
+              <span class="meta-resume-total">AI应用开发实习生｜参与“响响·数字员工平台”（Neo）研发，重点负责将 build.check / test.run 链路重构为 build service 与 task 调度器，并参与任务看板、Git 交付、Trace 排查等前后端开发。</span></li>
           </ul>
 
           <h2>竞赛奖项</h2>
@@ -1014,433 +1282,500 @@
           </ul>
         </main>
       </div>
+    
     </div>
 
-    <!-- 第2页：实习履历.html -->
-    <div class="page" id="page-1">
-      <div class="wrapper-project">
-        <main class="content-project-total">
-          <header class="header-project-total">
-            <h1>任柏伍 — 实习履历</h1>
-            <div class="contact-project-total">
-              <div class="meta-project-total">📱 15371099713</div>
-              <div class="meta-project-total">📩 BoW_2004@163.com</div>
-              <div class="meta-project-total">📍 江苏 · 苏州</div>
-            </div>
-          </header>
+    <!-- 第2页：实习履历 -->
+    <div class="page" id="page-1" data-page-name="实习履历">
+<div class="wrapper-project">
+    <main class="content-project-total">
 
-          <h2 class="section-total">实习概览</h2>
-          <p class="internship-note-total">参与“响响·数字员工平台”（内部代号 Neo）研发，负责任务看板、Git 交付、Trace 排查、build.check / test.run 执行链路治理、运营工作台与交付一致性等多个模块的前后端修复。</p>
+      <header class="header-project-total">
+        <h1>任柏伍 — 实习履历</h1>
+        <div class="contact-project-total">
+          <div class="meta-project-total">📱 15371099713</div>
+          <div class="meta-project-total">📩 BoW_2004@163.com</div>
+          <div class="meta-project-total">📍 江苏 · 苏州</div>
+        </div>
+      </header>
 
-          <h2 class="section-total">实习经历</h2>
-          <div class="internship-total internship-prose">
-            <h3>睿创微纳技术股份有限公司 · 苏州智能体开发部</h3>
-            <div class="role-total">时间：2026.09 — 2026.11 · 岗位：AI应用开发实习生</div>
+      <h2 class="section-total">实习概览</h2>
+      <p class="meta-project-total">参与“响响·数字员工平台”（内部代号 Neo）研发，聚焦 AI 数字员工任务执行链路治理与交付稳定性建设。</p>
 
-            <div class="internship-shot">
-              <a href="https://xiangxiang.raytrontek.com/" target="_blank" rel="noopener noreferrer">
-                <img src="xiangxiang-board.png" alt="响响·数字员工平台任务看板">
-              </a>
-              <div class="shot-caption">响响·数字员工平台任务看板</div>
-            </div>
+      <h2 class="section-total">实习经历</h2>
 
-            <p><strong>项目简介：</strong>“响响·数字员工平台”（内部代号 Neo）是面向研发协作的 AI 数字员工平台。用户以自然语言提交任务后，平台将需求拆解为可追踪、可恢复、可回放的任务流，由开发、测试等数字员工协同完成需求澄清、方案设计、编码实现、构建测试与产物交付；前端采用 Vue 3 Web / Electron，后端为 Node.js + PostgreSQL。</p>
+      <div class="internship-total internship-prose">
+        <h3>睿创微纳技术股份有限公司 · 苏州智能体开发部</h3>
+        <div class="role-total">时间：2026.09 — 2026.11 · 岗位：AI应用开发实习生</div>
 
-            <p><strong>我的工作：</strong></p>
-            <ul class="work-list">
-              <li><strong>看板与项目体验：</strong>项目描述单行省略；任务流转时间展示并按最近活动倒序。</li>
-              <li><strong>多仓 Git 交付：</strong>修复推送范围、目标遗漏、交付物异仓及 YOLO 自动推送问题。</li>
-              <li><strong>Trace 与执行链路：</strong>分析 build.check 未注入、test.run 缺 Go 工具链等执行失败。</li>
-              <li><strong>依赖自装治理：</strong>梳理 Node/Python 依赖、工具链 PATH 与缓存，提出 EnvironmentPreparationPlan 方案。</li>
-              <li><strong>运营工作台：</strong>修复发布后动态资源缓存导致的页面切换报错。</li>
-              <li><strong>重新规划：</strong>统一空约束提示与校验，支持同一失败后按需重新规划。</li>
-              <li><strong>交付一致性：</strong>对齐交付回执与产物快照轮次，避免前后端状态不一致。</li>
-              <li><strong>协作与成员：</strong>成员候选显示所属部门并支持搜索，解决同名成员区分问题。</li>
-            </ul>
+        <div class="internship-shot">
+          <a href="https://xiangxiang.raytrontek.com/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/xiangxiang-board.png" alt="响响·数字员工平台任务看板">
+          </a>
+          <div class="shot-caption">响响·数字员工平台任务看板</div>
+        </div>
 
+        <p><strong>项目简介：</strong>“响响·数字员工平台”（内部代号 Neo）是面向研发协作的 AI 数字员工平台。用户以自然语言提交任务后，平台将需求拆解为可追踪、可恢复、可回放的任务流，由开发、测试等数字员工协同完成需求澄清、方案设计、编码实现、构建测试与产物交付；前端采用 Vue 3 Web / Electron，后端为 Node.js + PostgreSQL。</p>
+
+        <p><strong>我的工作：</strong></p>
+        <ul class="work-list">
+          <li><strong>build.check / test.run 重构：</strong>将原有执行链路改为 <strong>build service</strong> 与 <strong>task 调度器</strong>，由服务层统一管理构建检查、测试执行、环境依赖、工具链与任务调度，解决 build.check 未注入、test.run 缺失 Go 工具链、Node/Python 依赖及 PATH 不一致等执行失败问题。</li>
+          <li><strong>执行链路治理：</strong>围绕 build service 与 task 调度器重构任务执行、依赖准备、结果回传与 Trace 定位，提升构建测试任务执行的一致性、可恢复性与可观测性。</li>
+          <li><strong>看板与项目体验：</strong>项目描述单行省略；任务流转时间展示并按最近活动倒序。</li>
+          <li><strong>多仓 Git 交付：</strong>修复推送范围、目标遗漏、交付物异仓及 YOLO 自动推送问题。</li>
+          <li><strong>环境准备与依赖治理：</strong>梳理 Node/Python 依赖、工具链 PATH 与缓存，为构建测试任务提供统一的环境准备。</li>
+          <li><strong>运营工作台：</strong>修复发布后动态资源缓存导致的页面切换报错。</li>
+          <li><strong>重新规划：</strong>统一空约束提示与校验，支持同一失败后按需重新规划。</li>
+          <li><strong>交付一致性：</strong>对齐交付回执与产物快照轮次，避免前后端状态不一致。</li>
+          <li><strong>协作与成员：</strong>成员候选显示所属部门并支持搜索，解决同名成员区分问题。</li>
+        </ul>
+</div>
+
+      </main>
+  </div>
+
+
+    </div>
+
+    <!-- 第3页：项目履历 -->
+    <div class="page" id="page-2" data-page-name="项目履历">
+<div class="wrapper-project">
+    <main class="content-project-total"><header class="header-project-total">
+        <h1>任柏伍 — 项目履历</h1>
+        <div class="contact-project-total">
+          <div class="meta-project-total">📱 15371099713</div>
+          <div class="meta-project-total">📩 BoW_2004@163.com</div>
+          <div class="meta-project-total">📍 江苏 · 苏州</div>
+        </div>
+      </header>
+
+      <h2 class="section-total">项目概览</h2><p class="meta-project-total">项目履历涵盖全栈工程开发与具身智能方向，以下将研途智策开发项目与具身智能 VLA 复现、仿真评测工作整合为两个项目条目。</p><h2 class="section-total">主要项目经历</h2><div class="project-total yantu-project-total"><h3>研途智策（YanTu AI）—— AI 保研规划与申请辅导平台</h3><div class="role-total">时间：2026.12 — 至今 · 角色：全栈开发</div><p>面向中国大陆本科生（尤其苏州大学本科生）的 AI 保研规划与申请辅导平台，贯通个人背景档案、五维分项 + 综合评分、苏大推免政策咨询、院校智能定位、夏令营/预推免检索、导师匹配、套磁邮件草稿、长期规划与保研进度追踪，并配套知识库中心、保研定位社区与独立运营控制台。</p>
+
+          <p><strong>数据与使用规模：</strong>线上已汇聚 39 条推免政策、54 所院校信息、8,078 条夏令营/预推免公开查询、18,130 位导师记录（静态母表 1,724 位 + 运行库导入 16,406 位）、42,675 条院校/导师评价和 191 条知识条目，目前平台使用人数上百人。</p><p><strong>工作内容：</strong></p>
+          <ul>
+            <li><strong>全栈架构：</strong>基于 React 18 + TypeScript + Vite + React Router 构建学生端与运营控制台，后端采用 FastAPI + Pydantic v2 + SQLAlchemy 2 + SQLite（WAL），实现学生/管理员隔离的 JWT 鉴权、接口校验、数据持久化及 Docker Compose + Nginx 部署。</li>
+            <li><strong>AI 与知识库：</strong>接入 OpenAI 兼容大模型，落地多轮智能对话与政策咨询、背景评估、院校定位、招生检索、导师匹配、套磁邮件、长期规划等工作模式；配套知识库中心，统一展示知识条目、导师/院校评价与经验分享，支持来源追溯，并在无模型凭证时降级为本地知识分析。</li>
+            <li><strong>运营与质量：</strong>建设独立运营控制台，支持保研网、导师评价网等公开/授权数据源同步，以及知识、评价、精选链接的导入与发布管理；并配套运行配置、审计日志和学生账号管理；扩展保研定位社区、学生反馈与关于页，并补充自动化测试、安全校验、使用指南与部署文档。</li>
+          </ul>
+
+          <div class="image-row-total">
+            <figure><img src="assets/yantu-home.png" alt="研途智策学生端首页" class="yantu-image-total">
+              <div class="image-caption-total">研途智策 — 学生端首页 / 六大快捷入口与常用提问</div>
+            </figure><figure><img src="assets/yantu-knowledge.png" alt="研途智策知识库中心" class="yantu-image-total">
+              <div class="image-caption-total">知识库中心 — 知识条目 / 导师评价与经验分享</div>
+            </figure></div>
+
+          <div class="tech-list-total">
+            <div class="tech-total"><strong>技术栈：</strong></div>
+            <div class="tech-total">React</div>
+            <div class="tech-total">TypeScript</div>
+            <div class="tech-total">Vite</div>
+            <div class="tech-total">FastAPI</div>
+            <div class="tech-total">Pydantic</div>
+            <div class="tech-total">SQLAlchemy</div>
+            <div class="tech-total">SQLite</div>
+            <div class="tech-total">LLM</div>
+            <div class="tech-total">Docker / Nginx</div>
           </div>
 
-          <h2 class="section-total">开发经历</h2>
-          <div class="internship-total">
-            <h3>研途智策（YanTu AI）—— AI 保研规划与申请辅导平台</h3>
-            <div class="role-total">时间：2026.12 — 至今 · 角色：全栈开发</div>
-
-            <div class="internship-content-total">
-              <p>面向中国大陆本科生（尤其苏州大学本科生）的 AI 保研规划与申请辅导平台，覆盖背景评估、苏大推免政策咨询、院校定位、夏令营/预推免检索、导师匹配、套磁邮件草稿与长期规划，并配套知识库中心与独立运营控制台。</p>
-
-              <p><strong>工作内容：</strong></p>
-              <ul>
-                <li><strong>全栈架构：</strong>基于 React 18 + TypeScript + Vite 构建学生端与运营控制台，后端采用 FastAPI + SQLAlchemy 2 + SQLite，实现 JWT 鉴权、接口校验、数据持久化及 Docker Compose + Nginx 部署。</li>
-                <li><strong>AI 与知识库：</strong>接入 OpenAI 兼容大模型，落地多轮对话、六维背景评估、苏大政策分析、院校定位、招生检索、导师匹配及中英文套磁草稿；统一管理政策、院校、导师、通知与评价，支持引用来源展示，并在无模型凭证时降级为本地知识分析。</li>
-                <li><strong>运营与质量：</strong>支持飞书、保研网数据源同步及知识/文件导入、精选链接、发布记录、运行配置、审计日志和学生账号管理；补充自动化测试、安全校验、使用指南与部署文档。</li>
-              </ul>
-
-              <div class="image-row-total">
-                <div class="internship-image-wrapper-total">
-                  <img src="yantu-home.png" alt="研途智策学生端首页" class="internship-image-total">
-                  <div class="image-caption-total">研途智策 — 学生端首页 / 六大快捷入口</div>
-                </div>
-
-                <div class="internship-image-wrapper-total">
-                  <img src="yantu-knowledge.png" alt="研途智策知识库中心" class="internship-image-total">
-                  <div class="image-caption-total">知识库中心 — 知识条目 / 院校与导师评价</div>
-                </div>
-              </div>
-
-              <div class="tech-list-total">
-                <div class="tech-total"><strong>技术栈：</strong></div>
-                <div class="tech-total">React</div>
-                <div class="tech-total">TypeScript</div>
-                <div class="tech-total">Vite</div>
-                <div class="tech-total">FastAPI</div>
-                <div class="tech-total">SQLAlchemy</div>
-                <div class="tech-total">SQLite</div>
-                <div class="tech-total">LLM</div>
-                <div class="tech-total">Docker</div>
-              </div>
-
-              <div class="metrics-total internship-metrics">链接：GitHub：<a href="https://github.com/BoW-R/XRay" target="_blank" rel="noopener noreferrer">https://github.com/BoW-R/XRay</a> ｜ 在线地址：<a href="https://bowon.asia" target="_blank" rel="noopener noreferrer">https://bowon.asia</a></div>
-            </div>
-          </div>
-        </main>
+          <div class="metrics-total">链接：GitHub：<a href="https://github.com/BoW-R/XRay" target="_blank" rel="noopener noreferrer">https://github.com/BoW-R/XRay</a> ｜ 在线地址：<a href="https://bowon.asia" target="_blank" rel="noopener noreferrer">https://bowon.asia</a></div>
+        </div><div class="project-total vla-project-total">
+  <div class="project-with-image-total">
+    <div class="project-content-total">
+      <h3>具身智能 VLA 模型复现与 RoboLab 仿真评测（π0.5 / VoLoAgent / RoboLab）</h3>
+      <div class="role-total">时间：2026.12 — 至今 · 角色：模型复现 / 仿真评测</div>
+      <p>围绕具身智能 VLA 模型与机器人仿真评测，将 π0.5 模型复现、NVIDIA VoLoAgent 编排框架复现以及 RoboLab Benchmark 跑通测试整合为同一项目，覆盖模型推理、任务编排与仿真评测完整链路。</p>
+      <p><strong>我的职责与贡献：</strong></p>
+      <ul>
+        <li><strong>π0.5 复现：</strong>基于 OpenPI 配置 PyTorch / JAX 与 CUDA 环境，完成 checkpoint 加载、策略服务启动、多视角观测输入与 action chunk 推理联调。</li>
+        <li><strong>VoLoAgent 复现：</strong>在 NVIDIA VoLoAgent 中配置 OpenPI 策略服务、VLM 编排代理与抓手服务，跑通基于 π0.5 后端的子目标拆分、过程监测与失败恢复链路。</li>
+        <li><strong>RoboLab 评测：</strong>完成 RoboLab、Isaac Sim / Isaac Lab 与 uv 环境部署，接入 π0.5 策略客户端，跑通 BananaInBowlTask 等桌面操作任务的自动成功检测与仿真评测。</li>
+      </ul>
       </div>
+    <div class="vla-image-wrapper-total">
+      <img src="assets/VLA_1.gif" alt="VLA 仿真任务执行：外视角与腕部视角" class="project-image-total">
+      <div class="image-caption-total">VLA 任务执行 — 外视角 / 腕部视角</div>
+      <img src="assets/VLA_2.gif" alt="RoboLab 仿真任务执行：俯视视角" class="project-image-total">
+      <div class="image-caption-total">RoboLab 仿真评测 — 俯视视角</div>
     </div>
-
-    <!-- 第3页：项目履历1.html -->
-    <div class="page" id="page-2">
-      <div class="wrapper-project">
-        <main class="content-project-total">
-          <header class="header-project-total">
-            <h1>任柏伍 — 项目履历</h1>
-            <div class="contact-project-total">
-              <div class="meta-project-total">📱 15371099713</div>
-              <div class="meta-project-total">📩 BoW_2004@163.com</div>
-              <div class="meta-project-total">📍 江苏 · 苏州</div>
-            </div>
-          </header>
-
-          <h2 class="section-total">项目概览</h2>
-          <p class="meta-project-total">下列为近三年我负责或主要参与的科研、竞赛与工程化项目。每个条目包含项目背景、我的职责、技术要点与最终成果。</p>
-
-          <h2 class="section-total">主要项目经历</h2>
-
-          <div class="project-total">
-            <div class="project-with-image-total">
-              <div class="project-content-total">
-                <h3>基于多视图跨对比学习的室性早搏起源定位诊断研究（主持）</h3>
-                <div class="role-total">时间：2025.02 — 2026.10 · 角色：算法设计 / 共同第一作者</div>
-
-                <p>面向导管消融术前定位，针对PVC标注样本稀缺、相邻起源波形相似及跨医院差异，构建<strong>多掩码视图跨对比学习（MVCCL）</strong>框架。以12导联ECG图像中的窦性心搏与PVC片段为输入，联合训练对比表征和监督分类，实现六类起源定位，并通过三家医院的外部数据验证泛化能力。</p>
-
-                <p><strong>我的职责与贡献：</strong></p>
-                <ul>
-                  <li>多视图增强：设计<strong>诊断信息感知掩码（DIAM）</strong>，结合梯度和局部统计保留诊断区域、抑制高频噪声；以<strong>自适应软掩码（ASM）</strong>学习像素级权重，滤除背景干扰并保留弱导联波形，形成互补视图。</li>
-                  <li>特征提取与联合训练：基于ResNet构建多尺度提取器和非对称编码器，联合优化跨视图对比损失与起源分类损失；利用困难负样本队列及视图差异约束，提高相近起源的区分能力并减少对噪声的依赖。</li>
-                  <li>可视化分析：通过Grad-CAM和t-SNE可视化特征空间，验证模型对诊断区域的关注及不同起源的分离性。</li>
-                  <li>多中心验证：以苏大附一院873名患者的术前ECG构建内部数据集（DS1），按术中有效消融靶点标注；另取三家医院176名患者的数据（DS2）仅作外部验证，检验跨中心定位表现。</li>
-                </ul>
-              </div>
-              <div class="ecg-image-wrapper-total">
-                <img src="ECG.png" alt="ECG项目架构图" class="project-image-total">
-                <div class="image-caption-total">MVCCL室性早搏起源定位模型架构</div>
-              </div>
-            </div>
-
-            <div class="tech-list-total">
-              <div class="tech-total"><strong>技术栈：</strong></div>
-              <div class="tech-total">Python</div>
-              <div class="tech-total">PyTorch</div>
-              <div class="tech-total">PyQt</div>
-              <div class="tech-total">ResNet</div>
-              <div class="tech-total">跨对比学习</div>
-              <div class="tech-total">DIAM</div>
-              <div class="tech-total">ASM</div>
-              <div class="tech-total">ECG图像处理</div>
-            </div>
-
-            <div class="row-total">
-              <div class="pill-total"><strong>成果：</strong></div>
-              <div class="pill-total">软件著作权已获登记</div>
-              <div class="pill-total">2025年海峡两岸暨港澳地区大学生计算机创新作品赛国家级二等奖</div>
-              <div class="pill-total">2025年中国大学生计算机设计大赛国家级二等奖、省级特等奖</div>
-              <div class="pill-total">JBHI，SCI Q1，已投稿</div>
-            </div>
-
-            <div class="metrics-total">指标：内部测试集（DS1）准确率94.4%、F1-score 92.1%；多中心外部验证集（DS2）准确率88.6%、F1-score 76.5%。</div>
-          </div>
-
-          <div class="project-total">
-            <div class="project-with-image-total">
-              <div class="project-content-total">
-                <h3>基于自优化分层密度聚类算法的钢轨疲劳诊断研究（主持）</h3>
-                <div class="role-total">时间：2025.02 — 2025.09 · 角色：课题主持人 / 算法研发</div>
-
-                <p>为解决传统诊断方法在复杂条件下识别钢轨疲劳阶段的局限性，提出了一种<strong>自优化的基于层级密度的聚类方法</strong>用于钢轨疲劳诊断。结合声发射（AE）技术，在钢轨拉伸测试中捕捉弹性应力波信号。
-                优化方法相比层次聚类（HC）和K-means，平均提升了0.14和0.205的F1分数准确率，从而实现了对钢轨疲劳进展阶段的精确区分。
-                </p>
-
-                <p><strong>我的职责与贡献：</strong></p>
-                <ul>
-                  <li>拉伸试验：对钢轨试样进行拉伸实验，通过声发射传感器采集AE信号，并采用材料学方法为采样数据添加疲劳阶段标签，并补充至基准数据集。</li>
-                  <li>数据处理：采用<strong>PCA主成分分析</strong>对AE信号进行特征压缩和降维处理。</li>
-                  <li>算法改进：提出<strong>基于轮廓系数优化的分层密度聚类算法(SC-OPTICS)</strong>，通过改进有序点聚类(OPTICS)的可达性-图分割策略，该框架通过SC引导优化动态调整可达距离图中的<strong>聚类分离阈值</strong>，从而显著提升噪声鲁棒性。</li>
-                </ul>
-                <div class="tech-list-total">
-                  <div class="tech-total"><strong>技术栈：</strong></div>
-                  <div class="tech-total">MATLAB</div>
-                  <div class="tech-total">OPTICS</div>
-                  <div class="tech-total">PCA</div>
-                  <div class="tech-total">时频分析</div>
-                  <div class="tech-total">声发射</div>
-                </div>
-
-              </div>
-              <div class="rail-image-wrapper-total">
-                <img src="钢轨.png" alt="钢轨疲劳诊断算法" class="project-image-total">
-                <div class="image-caption-total">钢轨疲劳诊断</div>
-              </div>
-            </div>
-
-            <div class="row-total">
-              <div class="pill-total"><strong>成果：</strong></div>
-              <div class="pill-total">WCAE-2025(EI)：A study of rail fatigue diagnosis based on optimized hierarchical density-based clustering</div>
-              <div class="pill-total">秦惠䇹与李政道中国大学生见习进修基金(主持)</div>
-              <div class="pill-total">苏州大学轨道交通学院课外学术科研基金(主持)</div>
-              <div class="pill-total">已申请一项发明专利（返修中）</div>
-            </div>
-
-            <div class="metrics-total">指标：实验表明，在自建数据集上本方法F1值达93.62%，显著高于传统层次聚类与K-means方法。</div>
-          </div>
-        </main>
+  </div>
+<div class="tech-list-total">
+        <div class="tech-total"><strong>技术栈：</strong></div>
+        <div class="tech-total">Python</div><div class="tech-total">OpenPI</div><div class="tech-total">π0.5</div>
+        <div class="tech-total">VoLoAgent</div><div class="tech-total">VLM</div><div class="tech-total">RoboLab</div>
+        <div class="tech-total">Isaac Sim</div><div class="tech-total">Isaac Lab</div><div class="tech-total">Linux</div>
       </div>
+      <div class="metrics-total">指标：完成三项具身智能工作的复现与跑通测试，形成从 VLA 推理、VLM 编排到仿真评测的可复现实验链路。</div>
+    </div>
+</main></div>
+
+
     </div>
 
-    <!-- 第4页：项目履历2.html -->
-    <div class="page" id="page-3">
-      <div class="wrapper-project">
-        <main class="content-project-total">
-          <h2 class="section-total">主要项目经历</h2>
+    <!-- 第4页：科研履历1 -->
+    <div class="page" id="page-3" data-page-name="科研履历1">
+<div class="wrapper-project">
+    <main class="content-project-total">
 
-          <div class="project-total">
-            <div class="project-with-image-total">
-              <div class="project-content-total">
-                <h3>基于深度在线学习的CBTC无线通信故障预测与健康管理关键技术研究（参与、主要项目开发者）</h3>
-                <div class="role-total">时间：2025.01 — 2026.03 · 角色：算法设计之一 / 仿真设计</div>
+      <header class="header-project-total">
+        <h1>任柏伍 — 科研履历</h1>
+        <div class="contact-project-total">
+          <div class="meta-project-total">📱 15371099713</div>
+          <div class="meta-project-total">📩 BoW_2004@163.com</div>
+          <div class="meta-project-total">📍 江苏 · 苏州</div>
+        </div>
+      </header>
 
-                <p>面向长期演进铁路移动通信系统（LTE-R），设计符合3GPP工业标准化的高保真LTE-R物理层模拟仿真平台，而后基于序列形状片段变换优化的多通道CNN进行模型训练，最终实现对LTE-R下行链路通信故障的准确预测。</p>
+      <h2 class="section-total">科研概览</h2>
+      <p class="meta-project-total">下列为近三年我负责或主要参与的科研项目。每个条目包含项目背景、我的职责、技术要点与最终成果。</p>
 
-                <p><strong>我的职责与贡献：</strong></p>
-                <ul>
-                  <li>搭建领域内<strong>首个仿真平台</strong>：借助MATLAB的Simulation Toolbox以及LTE Toolbox，设计<strong>LTE-R下行链路仿真平台</strong>，注入六类物理层通信故障（同步失败、切换失败等）和六种代表性的高速铁路模拟场景（隧道、切换区域等）。最终生成了包含原始IQ波形、星座图、信道响应和关键性能指标（KPI）的多模态输出。</li>
-                  <li>算法设计：模型结合了Shapelet变换、多通道CNN特征提取和SVM分类器等技术，通过提取区分性序列片段作为特征，实现了在LTE-R场景下提取唯一标识特定的类别，并对通信故障进行精准预测。</li>
-                </ul>
+      <h2 class="section-total">主要科研经历</h2>
 
-                <div class="tech-list-total">
-                  <div class="tech-total"><strong>技术栈：</strong></div>
-                  <div class="tech-total">MATLAB</div>
-                  <div class="tech-total">Simulation</div>
-                  <div class="tech-total">LTE仿真</div>
-                  <div class="tech-total">Shapelet</div>
-                  <div class="tech-total">SVM</div>
-                </div>
+      <div class="project-total">
+        <div class="project-with-image-total">
+          <div class="project-content-total">
+            <h3>基于多视图跨对比学习的室性早搏起源定位诊断研究（主持）</h3>
+            <div class="role-total">时间：2025.02 — 2026.10 · 角色：算法设计 / 共同第一作者</div>
 
-              </div>
-              <div class="lte-image-wrapper-total">
-                <img src="LTE.png" alt="LTE-R通信故障预测" class="project-image-total">
-                <div class="image-caption-total">LTE-R下行链路仿真平台及模型架构</div>
-              </div>
-            </div>
-
-            <div class="row-total">
-              <div class="pill-total"><strong>成果：</strong></div>
-              <div class="pill-total">先进轨道交通自主运行全国重点实验室开放课题（北京交通大学）（参与）</div>
-              <div class="pill-total">YAC-2026(EI)：A novel communication fault diagnosis method based on improved convolutional network with Shapelet transform...</div>
-            </div>
-
-            <div class="metrics-total">指标：通过搭建首个完整LTE-R下行链路仿真平台生成了多样化的仿真数据。所提出的模型在仿真数据上，与传统SVM和随机森林模型相比，分别提升了8.41%和9.60%的诊断准确率。</div>
-          </div>
-
-          <div class="project-total">
-            <div class="project-with-image-total">
-              <div class="project-content-total">
-                <h3>智能垃圾分类设备（基于改进检测算法的 YOLOv5）（项目负责人）</h3>
-                <div class="role-total">时间：2024.10 — 2025.04 · 角色：算法与部署 / 建模设计</div>
-
-                <p>项目设计了一套可嵌入边缘设备的实时目标检测与分拣系统，用于满足社区中小型垃圾分类站点的分类准确率与成本约束。（ps：项目更偏向于<strong>工程实现</strong>，而非理论研究）</p>
-
-                <p><strong>我的职责与贡献：</strong></p>
-                <ul>
-                  <li>检测算法：采集垃圾分类数据集训练目标检测算法。针对机械运动导致的摄像机画面抖动或剧烈变化、及相机的视场无法精确覆盖用检测平台等问题，采用<strong>改进的抽帧算法及ROI算法</strong>来实现稳定识别垃圾种类。</li>
-                  <li>模型部署：为了实际应用到工程中，将模型部署在<strong>NVIDIA Jetson Nano</strong>上实现实时检测，并通过与STM32进行通信，实现整机的电机调度。</li>
-                  <li>建模设计：使用<strong>SolidWorks</strong>设计3D建模，并通过激光切割、3D打印等手段制作了部分核心零件，包括垃圾桶、支撑架等，最终完成了整机的组装。</li>
-                  <li>零件采购：采购所需各种型号的零件，包括电机、传感器、电池等。</li>
-                </ul>
-
-                <div class="tech-list-total">
-                  <div class="tech-total"><strong>技术栈：</strong></div>
-                  <div class="tech-total">Python</div>
-                  <div class="tech-total">YOLOv5</div>
-                  <div class="tech-total">SolidWorks</div>
-                  <div class="tech-total">STM32</div>
-                  <div class="tech-total">Jetson Nano</div>
-                </div>
-
-              </div>
-              <div class="garbage-image-wrapper-total">
-                <img src="垃圾桶.png" alt="智能垃圾分类设备" class="project-image-total">
-                <div class="image-caption-total">智能垃圾分类设备实物及算法流程</div>
-              </div>
-            </div>
-
-            <div class="row-total">
-              <div class="pill-total"><strong>成果：</strong></div>
-              <div class="pill-total">CIoTSC-2025(EI)：Intelligent Garbage Sorting Device Based on an Improved YOLOv5 Detection Algorithm</div>
-              <div class="pill-total">2025年中国大学生工程实践与创新能力大赛江苏赛区二等奖</div>
-              <div class="pill-total">第二十七届中国机器人及人工智能大赛国家级三等奖、省级一等奖</div>
-            </div>
-
-            <div class="metrics-total">指标：在自建数据集上准确率达99.5%，延迟&lt;60 ms/帧(Jetson Nano)，即使在困难的照明等场景下，该系统依然保持了高识别精度。</div>
-          </div>
-
-          <div class="project-total">
-            <h3>高光谱图像分类可视化系统</h3>
-            <div class="role-total">时间：2025.09 — 2025.11 · 角色：数据可视化 / 前端开发</div>
-
-            <p>构建一个将高光谱分类结果可视化的平台，支持光谱维度选择、伪彩渲染与分类结果交互分析，便于科研时进行数据可视化。</p>
+            <p>面向导管消融术前定位，针对PVC标注样本稀缺、相邻起源波形相似及跨医院差异，构建<strong>多掩码视图跨对比学习（MVCCL）</strong>框架。以12导联ECG图像中的窦性心搏与PVC片段为输入，联合训练对比表征和监督分类，实现六类起源定位，并通过三家医院的外部数据验证泛化能力。</p>
 
             <p><strong>我的职责与贡献：</strong></p>
             <ul>
-              <li>实现模型接入与数据可视化界面：数据集来源于houston2013_7与houston2018_7，模型采用开源模型TGRS_MLUDA作测试。</li>
+              <li>多视图增强：设计<strong>诊断信息感知掩码（DIAM）</strong>，结合梯度和局部统计保留诊断区域、抑制高频噪声；以<strong>自适应软掩码（ASM）</strong>学习像素级权重，滤除背景干扰并保留弱导联波形，形成互补视图。</li>
+              <li>特征提取与联合训练：基于ResNet构建多尺度提取器和非对称编码器，联合优化跨视图对比损失与起源分类损失；利用困难负样本队列及视图差异约束，提高相近起源的区分能力并减少对噪声的依赖。</li>
+              <li>可视化分析：通过Grad-CAM和t-SNE可视化特征空间，验证模型对诊断区域的关注及不同起源的分离性。</li>
+              <li>多中心验证：以苏大附一院873名患者的术前ECG构建内部数据集（DS1），按术中有效消融靶点标注；另取三家医院176名患者的数据（DS2）仅作外部验证，检验跨中心定位表现。</li>
+            <li>消融分析：对比 DIAM/ASM 等策略，并用 Grad-CAM、t-SNE 验证特征可分性。</li>
+            </ul>
+          </div>
+          <div class="ecg-image-wrapper-total">
+            <img src="assets/ECG.png" alt="ECG项目架构图" class="project-image-total">
+            <div class="image-caption-total">MVCCL室性早搏起源定位模型架构</div>
+          </div>
+        </div>
+        
+        <div class="tech-list-total">
+          <div class="tech-total"><strong>技术栈：</strong></div>
+          <div class="tech-total">Python</div>
+          <div class="tech-total">PyTorch</div>
+          <div class="tech-total">PyQt</div>
+          <div class="tech-total">ResNet</div>
+          <div class="tech-total">跨对比学习</div>
+          <div class="tech-total">DIAM</div>
+          <div class="tech-total">ASM</div>
+          <div class="tech-total">ECG图像处理</div>
+        </div>
+
+        <div class="row-total">
+          <div class="pill-total"><strong>成果：</strong></div>
+          <div class="pill-total">软件著作权已获登记</div>
+          <div class="pill-total">2025年海峡两岸暨港澳地区大学生计算机创新作品赛国家级二等奖</div>
+          <div class="pill-total">2025年中国大学生计算机设计大赛国家级二等奖、省级特等奖</div>
+          <div class="pill-total">JBHI，SCI Q1，已投稿</div>
+        </div>
+
+        <div class="metrics-total">指标：内部测试集（DS1）准确率94.4%、F1-score 92.1%；多中心外部验证集（DS2）准确率88.6%、F1-score 76.5%。</div>
+      </div>
+
+      <div class="project-total">
+        <div class="project-with-image-total">
+          <div class="project-content-total">
+            <h3>基于自优化分层密度聚类算法的钢轨疲劳诊断研究（主持）</h3>
+            <div class="role-total">时间：2025.02 — 2025.09 · 角色：课题主持人 / 算法研发</div>
+
+            <p>为解决传统诊断方法在复杂条件下识别钢轨疲劳阶段的局限性，提出了一种<strong>自优化的基于层级密度的聚类方法</strong>用于钢轨疲劳诊断。结合声发射（AE）技术，在钢轨拉伸测试中捕捉弹性应力波信号。
+            优化方法相比层次聚类（HC）和K-means，平均提升了0.14和0.205的F1分数准确率，从而实现了对钢轨疲劳进展阶段的精确区分。
+            </p>
+
+            <p><strong>我的职责与贡献：</strong></p>
+            <ul>
+              <li>拉伸试验：对钢轨试样进行拉伸实验，通过声发射传感器采集AE信号，并采用材料学方法为采样数据添加疲劳阶段标签，并补充至基准数据集。</li>
+              <li>数据处理：采用<strong>PCA主成分分析</strong>对AE信号进行特征压缩和降维处理。</li>
+              <li>算法改进：提出<strong>基于轮廓系数优化的分层密度聚类算法(SC-OPTICS)</strong>，通过改进有序点聚类(OPTICS)的可达性-图分割策略，该框架通过SC引导优化动态调整可达距离图中的<strong>聚类分离阈值</strong>，从而显著提升噪声鲁棒性。</li>
+            <li>对比分析：与 HC、K-means 对比，验证 SC-OPTICS 的阶段划分与噪声鲁棒性。</li>
+            </ul>
+            <div class="tech-list-total">
+              <div class="tech-total"><strong>技术栈：</strong></div>
+              <div class="tech-total">MATLAB</div>
+              <div class="tech-total">OPTICS</div>
+              <div class="tech-total">PCA</div>
+              <div class="tech-total">时频分析</div>
+              <div class="tech-total">声发射</div>
+            </div>
+
+          </div>
+          <div class="rail-image-wrapper-total">
+            <img src="assets/钢轨.png" alt="钢轨疲劳诊断算法" class="project-image-total">
+            <div class="image-caption-total">钢轨疲劳诊断</div>
+          </div>
+        </div>
+        
+        <div class="row-total">
+          <div class="pill-total"><strong>成果：</strong></div>
+          <div class="pill-total">WCAE-2025(EI)：A study of rail fatigue diagnosis based on optimized hierarchical density-based clustering</div>
+          <div class="pill-total">秦惠䇹与李政道中国大学生见习进修基金(主持)</div>
+          <div class="pill-total">苏州大学轨道交通学院课外学术科研基金(主持)</div>
+          <div class="pill-total">已申请一项发明专利（返修中）</div>
+        </div>
+
+        <div class="metrics-total">指标：实验表明，在自建数据集上本方法F1值达93.62%，显著高于传统层次聚类与K-means方法。</div>
+      </div>
+
+    </main>
+  </div>
+
+
+    </div>
+
+    <!-- 第5页：科研履历2 -->
+    <div class="page" id="page-4" data-page-name="科研履历2">
+<div class="wrapper-project">
+    <main class="content-project-total">
+
+      <header class="header-project-total">
+        <h1>任柏伍 — 科研履历</h1>
+        <div class="contact-project-total">
+          <div class="meta-project-total">📱 15371099713</div>
+          <div class="meta-project-total">📩 BoW_2004@163.com</div>
+          <div class="meta-project-total">📍 江苏 · 苏州</div>
+        </div>
+      </header>
+
+      <h2 class="section-total">主要科研经历</h2>
+
+      <div class="project-total">
+        <div class="project-with-image-total">
+          <div class="project-content-total">
+            <h3>基于深度在线学习的CBTC无线通信故障预测与健康管理关键技术研究（参与、主要项目开发者）</h3>
+            <div class="role-total">时间：2025.01 — 2026.03 · 角色：算法设计之一 / 仿真设计</div>
+
+            <p>面向长期演进铁路移动通信系统（LTE-R），设计符合3GPP工业标准化的高保真LTE-R物理层模拟仿真平台，而后基于序列形状片段变换优化的多通道CNN进行模型训练，最终实现对LTE-R下行链路通信故障的准确预测。</p>
+
+            <p><strong>我的职责与贡献：</strong></p>
+            <ul>
+              <li>搭建领域内<strong>首个仿真平台</strong>：借助MATLAB的Simulation Toolbox以及LTE Toolbox，设计<strong>LTE-R下行链路仿真平台</strong>，注入六类物理层通信故障（同步失败、切换失败等）和六种代表性的高速铁路模拟场景（隧道、切换区域等）。最终生成了包含原始IQ波形、星座图、信道响应和关键性能指标（KPI）的多模态输出。</li>
+              <li>算法设计：模型结合了Shapelet变换、多通道CNN特征提取和SVM分类器等技术，通过提取区分性序列片段作为特征，实现了在LTE-R场景下提取唯一标识特定的类别，并对通信故障进行精准预测。</li>
+            <li>基线评估：与 SVM、随机森林对比，验证多通道 CNN 故障诊断效果。</li>
+              <li>实验设置：覆盖六类故障与六种高铁场景，验证模型跨场景泛化表现。</li>
             </ul>
 
             <div class="tech-list-total">
               <div class="tech-total"><strong>技术栈：</strong></div>
-              <div class="tech-total">Python</div>
-              <div class="tech-total">高光谱</div>
-              <div class="tech-total">遥感</div>
-              <div class="pill-total"><strong>成果：</strong></div>
-              <div class="pill-total">已申请一项软件著作权</div>
+              <div class="tech-total">MATLAB</div>
+              <div class="tech-total">Simulation</div>
+              <div class="tech-total">LTE仿真</div>
+              <div class="tech-total">Shapelet</div>
+              <div class="tech-total">SVM</div>
             </div>
+
           </div>
-        </main>
+          <div class="lte-image-wrapper-total">
+            <img src="assets/LTE.png" alt="LTE-R通信故障预测" class="project-image-total">
+            <div class="image-caption-total">LTE-R下行链路仿真平台及模型架构</div>
+          </div>
+        </div>
+
+        <div class="row-total">
+          <div class="pill-total"><strong>成果：</strong></div>
+          <div class="pill-total">先进轨道交通自主运行全国重点实验室开放课题（北京交通大学）（参与）</div>
+          <div class="pill-total">YAC-2026(EI)：A novel communication fault diagnosis method based on improved convolutional network with Shapelet transform...</div>
+        </div>
+
+        <div class="metrics-total">指标：通过搭建首个完整LTE-R下行链路仿真平台生成了多样化的仿真数据。所提出的模型在仿真数据上，与传统SVM和随机森林模型相比，分别提升了8.41%和9.60%的诊断准确率。</div>
       </div>
-    </div>
 
-    <!-- 第5页：项目履历3.html -->
-    <div class="page" id="page-4">
-      <div class="wrapper-project">
-        <main class="content-project-total">
-          <h2 class="section-total">其他项目经历（兴趣或个人使用项目）</h2>
-          <p class="meta-project-total">
-            主要为Vibe coding项目，未投入过多精力，仅兴趣开发或者用于个人使用。
-          </p>
+      <div class="project-total">
+        <div class="project-with-image-total">
+          <div class="project-content-total">
+            <h3>智能垃圾分类设备（基于改进检测算法的 YOLOv5）（项目负责人）</h3>
+            <div class="role-total">时间：2024.10 — 2025.04 · 角色：算法与部署 / 建模设计</div>
 
-          <div class="project-total">
-            <div class="project-with-image-total">
-              <div class="project-content-total">
-                <h3>基于 llama.cpp 的本地大模型 LoRA 微调与加速部署</h3>
-                <div class="role-total">时间：2026.05 · 角色：开发者</div>
+            <p>项目设计了一套可嵌入边缘设备的实时目标检测与分拣系统，用于满足社区中小型垃圾分类站点的分类准确率与成本约束。（ps：项目更偏向于<strong>工程实现</strong>，而非理论研究）</p>
 
-                <p>在本地完成 Qwen2.5-7B-Instruct 的 LoRA 微调、量化与推理部署，探索让大模型在 PC / 手机端可运行的轻量化方案。</p>
-
-                <p><strong>我的职责与贡献：</strong></p>
-                <ul>
-                  <li>源码编译：从 GitHub 获取 llama.cpp 源码，使用 CMake 加载并编译，最终成功生成 llama-cli.exe。</li>
-                  <li>微调训练：使用 datasets 拉取 Alpaca 数据集；下载 Qwen2.5-7B-Instruct 基座模型，编写 LoRA 微调脚本，并在服务器进行训练。</li>
-                  <li>模型量化：将基座模型与 LoRA adapter 转换为 GGUF，并将基座模型量化为 Q4_K_M 版本。</li>
-                </ul>
-
-                <div class="tech-list-total">
-                  <div class="tech-total"><strong>技术栈：</strong></div>
-                  <div class="tech-total">llama.cpp</div>
-                  <div class="tech-total">CMake</div>
-                  <div class="tech-total">LoRA</div>
-                  <div class="tech-total">Hugging Face</div>
-                  <div class="tech-total">量化</div>
-                  <div class="pill-total"><strong>成果：</strong></div>
-                  <div class="pill-total">LoRA微调的Qwen2.5一键式推理脚本。</div>
-                </div>
-
-                <div class="metrics-total">指标：完成从编译、训练、量化到本地推理的完整流程，输出可直接运行的模型与自动化脚本。</div>
-              </div>
-              <div class="llama-image-wrapper-total">
-                <img src="llama.png" alt="llama.cpp本地大模型部署" class="project-image-total">
-                <div class="image-caption-total">llama.cpp 本地大模型推理界面</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-total">
-            <div class="project-with-image-total">
-              <div class="project-content-total">
-                <h3>Translation - 论文 PDF 全文翻译工具</h3>
-                <div class="role-total">时间：2026.03 · 角色：开发者</div>
-
-                <p>由于个人科研的文献翻译需求，设计并实现了一个学术论文翻译工具。集成多个主流翻译引擎（通义、有道等），支持原排版还原、术语自定义、API 限流保护、公式识别保护等高级功能。</p>
-
-                <p><strong>我的职责与贡献：</strong></p>
-                <ul>
-                  <li>智能排版还原：基于 PyMuPDF 实现了 PDF 文本块位置信息提取（bbox），白色覆盖原文，精确放置译文，保留字体大小自适应。</li>
-                  <li>API 限流防护：实现了智能重试、指数退避、API 频率限制自动恢复机制，确保翻译稳定性。</li>
-                  <li>公式智能识别：自动识别纯公式（跳过翻译），混合内容只翻译文字部分，自动保护数学公式和符号。</li>
-                  <li>术语自定义：支持JSON/CSV格式的术语表自动映射，便于专业翻译。</li>
-                </ul>
-
-              </div>
-              <div class="translation-image-wrapper-total">
-                <img src="Translation.png" alt="Translation翻译工具" class="project-image-total">
-                <div class="image-caption-total">Translation翻译工具系统界面</div>
-              </div>
-            </div>
-
+            <p><strong>我的职责与贡献：</strong></p>
+            <ul>
+              <li>检测算法：采集垃圾分类数据集训练目标检测算法。针对机械运动导致的摄像机画面抖动或剧烈变化、及相机的视场无法精确覆盖用检测平台等问题，采用<strong>改进的抽帧算法及ROI算法</strong>来实现稳定识别垃圾种类。</li>
+              <li>模型部署：为了实际应用到工程中，将模型部署在<strong>NVIDIA Jetson Nano</strong>上实现实时检测，并通过与STM32进行通信，实现整机的电机调度。</li>
+              <li>建模设计：使用<strong>SolidWorks</strong>设计3D建模，并通过激光切割、3D打印等手段制作了部分核心零件，包括垃圾桶、支撑架等，最终完成了整机的组装。</li>
+              <li>零件采购：采购所需各种型号的零件，包括电机、传感器、电池等。</li>
+            <li>整机联调：在 Jetson Nano 上验证检测实时性，并联调 STM32 电机调度。</li>
+            </ul>
+          
             <div class="tech-list-total">
               <div class="tech-total"><strong>技术栈：</strong></div>
               <div class="tech-total">Python</div>
-              <div class="tech-total">Streamlit</div>
-              <div class="tech-total">PyMuPDF</div>
-              <div class="tech-total">API</div>
+              <div class="tech-total">YOLOv5</div>
+              <div class="tech-total">SolidWorks</div>
+              <div class="tech-total">STM32</div>
+              <div class="tech-total">Jetson Nano</div>
+            </div>
+
+          </div>
+          <div class="garbage-image-wrapper-total">
+            <img src="assets/垃圾桶.png" alt="智能垃圾分类设备" class="project-image-total">
+            <div class="image-caption-total">智能垃圾分类设备实物及算法流程</div>
+          </div>
+        </div>
+
+        <div class="row-total">
+          <div class="pill-total"><strong>成果：</strong></div>
+          <div class="pill-total">CIoTSC-2025(EI)：Intelligent Garbage Sorting Device Based on an Improved YOLOv5 Detection
+            Algorithm</div>
+          <div class="pill-total">2025年中国大学生工程实践与创新能力大赛江苏赛区二等奖</div>
+          <div class="pill-total">第二十七届中国机器人及人工智能大赛国家级三等奖、省级一等奖</div>
+        </div>
+
+        <div class="metrics-total">指标：在自建数据集上准确率达99.5%，延迟&lt;60 ms/帧(Jetson Nano)，即使在困难的照明等场景下，该系统依然保持了高识别精度。</div>
+      </div>
+
+      </main>
+  </div>
+
+
+    </div>
+
+    <!-- 第6页：其他项目经历1 -->
+    <div class="page" id="page-5" data-page-name="其他项目经历1">
+<div class="wrapper-project">
+    <main class="content-project-total">
+
+      <header class="header-project-total">
+        <h1>任柏伍 — 其他项目经历</h1>
+        <div class="contact-project-total">
+          <div class="meta-project-total">📱 15371099713</div>
+          <div class="meta-project-total">📩 BoW_2004@163.com</div>
+          <div class="meta-project-total">📍 江苏 · 苏州</div>
+        </div>
+      </header>
+
+      <h2 class="section-total">其他项目经历（兴趣与个人使用项目）</h2>
+      <p class="meta-project-total">
+        主要为Vibe coding项目，未投入过多精力，仅兴趣开发或者用于个人使用。
+      </p>
+
+      <div class="project-total">
+        <div class="project-with-image-total">
+          <div class="project-content-total">
+            <h3>基于llama.cpp的本地大模型LoRA微调与加速部署</h3>
+            <div class="role-total">时间：2026.05 · 角色：开发者</div>
+
+            <p>在本地完成 Qwen2.5-7B-Instruct 的 LoRA 微调、量化与推理部署，探索让大模型在 PC / 手机端可运行的轻量化方案。</p>
+
+            <p><strong>我的职责与贡献：</strong></p>
+            <ul>
+              <li>源码编译：从GitHub获取llama.cpp源码，使用CMake加载并编译，最终成功生成llama-cli.exe。</li>
+              <li>微调训练：使用datasets拉取Alpaca数据集；下载Qwen2.5-7B-Instruct基座模型，编写LoRA微调脚本，并在服务器进行训练。</li>
+              <li>模型量化：将基座模型与LoRA adapter转换为GGUF，并将基座模型量化为Q4_K_M版本。</li>
+            <li>推理部署：完成量化模型接入 llama.cpp 并整理一键式推理脚本。</li>
+            </ul>
+          </div>
+            <div class="llama-image-wrapper-total">
+              <img src="assets/llama.png" alt="llama.cpp本地大模型部署" class="project-image-total">
+              <div class="image-caption-total">llama.cpp 本地大模型推理界面</div>
+            </div>
+        </div>
+
+            <div class="tech-list-total">
+              <div class="tech-total"><strong>技术栈：</strong></div>
+              <div class="tech-total">llama.cpp</div>
+              <div class="tech-total">CMake</div>
+              <div class="tech-total">LoRA</div>
+              <div class="tech-total">Hugging Face</div>
+              <div class="tech-total">量化</div>
               <div class="pill-total"><strong>成果：</strong></div>
-              <div class="pill-total">GitHub 开源项目: https://github.com/BoW-R/Paper_Translation。</div>
-            </div>
+              <div class="pill-total">LoRA微调的Qwen2.5一键式推理脚本。</div>
+            </div>  
 
-            <div class="metrics-total">指标：单块翻译 0.5-2 秒，单个 PDF 处理 1-5 分钟（50 块文本），内存占用 200-500 MB，支持 Windows、macOS 等全平台运行。</div>
+            <div class="metrics-total">指标：完成从编译、训练、量化到本地推理的完整流程，输出可直接运行的模型与自动化脚本。</div>
+
+      </div>      
+
+      <div class="project-total">
+        <div class="project-with-image-total">
+          <div class="project-content-total">
+            <h3>Translation - 论文 PDF 全文翻译工具</h3>
+            <div class="role-total">时间：2026.03 · 角色：开发者</div>
+
+            <p>由于个人科研的文献翻译需求，设计并实现了一个学术论文翻译工具。集成多个主流翻译引擎（通义、有道等），支持原排版还原、术语自定义、API 限流保护、公式识别保护等高级功能。</p>
+
+            <p><strong>我的职责与贡献：</strong></p>
+            <ul>
+              <li>智能排版还原：基于 PyMuPDF 实现了 PDF 文本块位置信息提取(bbox)，白色覆盖原文，精确放置译文，保留字体大小自适应。</li>
+              <li>API 限流防护：实现了智能重试、指数退避、API 频率限制自动恢复机制，确保翻译稳定性。</li>
+              <li>公式智能识别：自动识别纯公式（跳过翻译），混合内容只翻译文字部分，自动保护数学公式和符号。</li>
+              <li>术语自定义：支持JSON/CSV格式的术语表自动映射，便于专业翻译。</li>
+            <li>工程化：封装 Streamlit 界面并开源至 GitHub。</li>
+            </ul>
+            
           </div>
-
-          <div class="project-total">
-            <div class="project-with-image-total">
-              <div class="project-content-total">
-                <h3>基于 LangChain 的智能代码审查助手</h3>
-                <div class="role-total">时间：2026.01 · 角色：开发者</div>
-
-                <p>构建一个可以自动分析代码质量、发现潜在问题并提供改进建议的智能代码审查Agent。</p>
-
-                <p><strong>我的职责与贡献：</strong></p>
-                <ul>
-                  <li>本地大模型部署：相较于使用API调用，选择借助Ollama在本地部署了Qwen2.5:7b-instruct-q4_K_M模型，并实现了代码审查Agent的本地化运行。</li>
-                  <li>Agent开发：通过LangChain框架，实现了代码审查Agent的开发，并实现了多种审查策略。</li>
-                </ul>
-
-                <div class="tech-list-total">
-                  <div class="tech-total"><strong>技术栈：</strong></div>
-                  <div class="tech-total">Python</div>
-                  <div class="tech-total">LangChain</div>
-                  <div class="tech-total">Ollama</div>
-                  <div class="tech-total">LLM</div>
-                  <div class="tech-total">Agent</div>
-                  <div class="tech-total">Prompt Engineering</div>
-                </div>
-
-                <div class="row-total">
-                  <div class="pill-total"><strong>成果：</strong></div>
-                  <div class="pill-total">GitHub 开源项目: https://github.com/BoW-R/Code-Review-Agent。</div>
-                </div>
-
-                <div class="metrics-total">指标：通过命令行调用程序，输入需要审查的代码文件（夹）路径，即可自动分析代码质量、发现潜在问题并提供Markdown格式的报告。</div>
-              </div>
-            </div>
+          <div class="translation-image-wrapper-total">
+            <img src="assets/Translation.png" alt="Translation翻译工具" class="project-image-total">
+            <div class="image-caption-total">Translation翻译工具系统界面</div>
           </div>
+        </div>
 
-          <div class="project-total">
+        <div class="tech-list-total">
+          <div class="tech-total"><strong>技术栈：</strong></div>
+          <div class="tech-total">Python</div>
+          <div class="tech-total">Streamlit</div>
+          <div class="tech-total">PyMuPDF</div>
+          <div class="tech-total">API</div>
+          <div class="pill-total"><strong>成果：</strong></div>
+          <div class="pill-total">GitHub 开源项目: https://github.com/BoW-R/Paper_Translation。</div>
+        </div>
+
+        <div class="metrics-total">指标：单块翻译 0.5-2 秒，单个 PDF 处理 1-5 分钟（50 块文本），内存占用 200-500 MB，支持 Windows、macOS 等全平台运行。</div>
+      </div>
+
+      </main>
+  </div>
+
+
+    </div>
+
+    <!-- 第7页：其他项目经历2 -->
+    <div class="page" id="page-6" data-page-name="其他项目经历2">
+<div class="wrapper-project">
+    <main class="content-project-total"><header class="header-project-total">
+        <h1>任柏伍 — 其他项目经历</h1>
+        <div class="contact-project-total">
+          <div class="meta-project-total">📱 15371099713</div>
+          <div class="meta-project-total">📩 BoW_2004@163.com</div>
+          <div class="meta-project-total">📍 江苏 · 苏州</div>
+        </div>
+      </header>
+
+      <h2 class="section-total">其他项目经历</h2><p class="meta-project-total">多模态 AI 论文评估工具与个人陈述。</p><div class="project-total">
+        <h3>基于 LangChain 的智能代码审查助手</h3>
+        <div class="role-total">时间：2026.01 · 角色：开发者</div>
+
+        <p>构建一个可以自动分析代码质量、发现潜在问题并提供改进建议的智能代码审查Agent。</p>
+
+        <p><strong>我的职责与贡献：</strong></p>
+        <ul>
+          <li>本地大模型部署：相较于使用API调用，选择借助Ollama在本地部署了Qwen2.5:7b-instruct-q4_K_M模型，并实现了代码审查Agent的本地化运行。</li>
+          <li>Agent开发：通过LangChain框架，实现了代码审查Agent的开发，并实现了多种审查策略。</li>
+        </ul>
+
+        <div class="tech-list-total">
+          <div class="tech-total"><strong>技术栈：</strong></div>
+          <div class="tech-total">LangChain</div>
+          <div class="tech-total">Ollama</div>
+          <div class="tech-total">LLM</div>
+          <div class="tech-total">Agent</div>
+          <div class="tech-total">Prompt Engineering</div>
+        </div>
+
+        <div class="row-total">
+          <div class="pill-total"><strong>成果：</strong></div>
+          <div class="pill-total">GitHub 开源项目: https://github.com/BoW-R/Code-Review-Agent。</div>
+        </div>
+        
+
+        <div class="metrics-total">指标：通过命令行调用程序，输入需要审查的代码文件（夹）路径，即可自动分析代码质量、发现潜在问题并提供Markdown格式的报告。</div>
+      </div>
+
+      <div class="project-total">
             <div class="project-with-image-total">
               <div class="project-content-total">
                 <h3>多模态 AI 论文智能评估系统</h3>
@@ -1464,7 +1799,7 @@
 
               </div>
               <div class="thesis-image-wrapper-total">
-                <img src="多模态AI论文审查.png" alt="多模态AI论文审查系统" class="project-image-total">
+                <img src="assets/多模态AI论文审查.png" alt="多模态AI论文审查系统" class="project-image-total">
                 <div class="image-caption-total">多模态AI论文审查系统界面</div>
               </div>
             </div>
@@ -1472,33 +1807,69 @@
             <div class="metrics-total">指标：支持 txt/docx/pdf/图片四类格式，规则评估单篇耗时 1-3 秒，LLM 增强模式 10-30 秒，输出综合得分、分维度得分、章节覆盖度、证据化问题清单与 TXT/JSON 双格式报告。</div>
           </div>
 
-          <h2 class="section-total">个人陈述</h2>
-          <p class="meta-project-total">
-            我是一个对技术有浓厚兴趣的学生，喜欢探索新的技术领域，<strong>学习能力强</strong>能够快速上手领域内研究。
-          </p>
+          <h2 class="section-total">个人陈述</h2><p class="meta-project-total">我是一个对技术有浓厚兴趣的学生，喜欢探索新的技术领域，学习能力强，能够快速上手领域内研究。</p><h2 class="section-total">附：其余工程或科研技能</h2><p class="meta-project-total">C/Cpp、Vue、JS、MySQL、ASM、Git、Linux服务器操作、小程序开发、CAD、PS、AE、Markdown、LaTeX、Office、AD...</p></main></div>
 
-          <h2 class="section-total">附：其余工程或科研技能</h2>
-          <p class="meta-project-total">C/Cpp、Vue、JS、MySQL、ASM、Git、Linux服务器操作、小程序开发、CAD、PS、AE、Markdown、LaTeX、Office、AD...</p>
-        </main>
-      </div>
+
     </div>
-
   </div>
 
   <script>
+    const pageMeta = [
+      { name: '个人简历', group: null, title: '个人简历' },
+      { name: '实习履历', group: null, title: '实习履历' },
+      { name: '项目履历', group: null, title: '项目履历' },
+      { name: '科研履历1', group: 'research', title: '科研履历' },
+      { name: '科研履历2', group: 'research', title: '科研履历' },
+      { name: '其他项目经历1', group: 'other', title: '其他项目经历' },
+      { name: '其他项目经历2', group: 'other', title: '其他项目经历' }
+    ];
+    const totalPages = pageMeta.length;
     let currentPage = 0;
-    const totalPages = 5;
 
     function updatePage() {
+      const currentGroup = pageMeta[currentPage].group;
+
       for (let i = 0; i < totalPages; i++) {
         document.getElementById(`page-${i}`).classList.toggle('active', i === currentPage);
-        document.querySelectorAll('.page-dot')[i].classList.toggle('active', i === currentPage);
       }
+
+      document.querySelectorAll('.page-tab').forEach(function(tab) {
+        const page = Number(tab.dataset.page);
+        const isParent = tab.classList.contains('nav-parent');
+        if (isParent) {
+          const groupName = tab.parentElement.dataset.group;
+          tab.classList.toggle('active', groupName === currentGroup);
+        } else {
+          tab.classList.toggle('active', page === currentPage);
+          if (page === currentPage) {
+            tab.setAttribute('aria-current', 'page');
+          } else {
+            tab.removeAttribute('aria-current');
+          }
+        }
+      });
+
+      document.querySelectorAll('.nav-subitem').forEach(function(item) {
+        const page = Number(item.dataset.page);
+        item.classList.toggle('active', page === currentPage);
+        if (page === currentPage) {
+          item.setAttribute('aria-current', 'page');
+        } else {
+          item.removeAttribute('aria-current');
+        }
+      });
+
+      document.querySelectorAll('.nav-group').forEach(function(group) {
+        const isOpen = group.dataset.group === currentGroup;
+        group.classList.toggle('submenu-open', isOpen);
+        const parent = group.querySelector('.nav-parent');
+        if (parent) parent.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
       document.getElementById('page-text').textContent = `${currentPage + 1}/${totalPages}`;
       document.getElementById('btn-prev').disabled = currentPage === 0;
-      document.getElementById('flip-prev').disabled = currentPage === 0;
       document.getElementById('btn-next').disabled = currentPage === totalPages - 1;
-      document.getElementById('flip-next').disabled = currentPage === totalPages - 1;
+      document.title = `任柏伍 - ${pageMeta[currentPage].title || pageMeta[currentPage].name}`;
     }
 
     function changePage(delta) {
@@ -1506,12 +1877,16 @@
       if (newPage >= 0 && newPage < totalPages) {
         currentPage = newPage;
         updatePage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
     function goToPage(page) {
-      currentPage = page;
-      updatePage();
+      if (page >= 0 && page < totalPages) {
+        currentPage = page;
+        updatePage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     document.addEventListener('keydown', function(e) {
@@ -1523,6 +1898,7 @@
     });
 
     updatePage();
-  </script>
+</script>
 </body>
+
 </html>
